@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کریپتو‌تسک | پلتفرم هوشمند کسب ارز دیجیتال</title>
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت وزیرمتن برای تایپوگرافی استاندارد فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- بارگذاری آیکون‌های Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        crypto: {
+                            dark: '#0B0E14',
+                            card: '#151A23',
+                            cardHover: '#1C2331',
+                            border: '#262F40',
+                            primary: '#00F5D4', // فیروزه‌ای نئون
+                            secondary: '#7B2CBF', // بنفش کریپتویی
+                            accent: '#3A86FF', // آبی مدرن
+                            usdt: '#26A17B'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0E14;
+            color: #F3F4F6;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+        }
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0E14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262F40;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F5D4;
+        }
+        .glass-panel {
+            background: rgba(21, 26, 35, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .crypto-gradient-text {
+            background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 50%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .crypto-gradient-bg {
+            background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 100%);
+        }
+        .crypto-purple-bg {
+            background: linear-gradient(135deg, #7B2CBF 0%, #3A86FF 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-crypto-primary selection:text-crypto-dark">
+
+    <!-- افکت‌های نوری پس‌زمینه -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-crypto-secondary/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-crypto-primary/15 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- نوار اعلان (Toast Notification) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- هدر اصلی -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-crypto-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- لوگو و نام برند -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl crypto-gradient-bg flex items-center justify-center text-crypto-dark font-black text-xl shadow-lg shadow-crypto-primary/20">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight crypto-gradient-text">کریپتو‌تسک</h1>
+                    <p class="text-[11px] text-gray-400 hidden sm:block">پلتفرم هوشمند کسب ارز دیجیتال</p>
+                </div>
+            </div>
+
+            <!-- منوی ناوبری دسکتاپ -->
+            <nav class="hidden xl:flex items-center gap-1.5 bg-crypto-dark/60 p-1.5 rounded-xl border border-crypto-border">
+                <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all bg-crypto-card text-crypto-primary shadow-sm whitespace-nowrap">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                    وظایف روزانه
+                </button>
+                <button onclick="switchTab('faucet')" id="nav-faucet" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all relative whitespace-nowrap">
+                    <i data-lucide="droplets" class="w-4 h-4 text-crypto-primary"></i>
+                    <span>دریافت رایگان</span>
+                    <span id="nav-faucet-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-bold">آماده</span>
+                </button>
+                <button onclick="switchTab('advertise')" id="nav-advertise" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all whitespace-nowrap">
+                    <i data-lucide="megaphone" class="w-4 h-4 text-crypto-accent"></i>
+                    ثبت تبلیغ
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all whitespace-nowrap">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i>
+                    مدیریت درآمد
+                </button>
+                <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all whitespace-nowrap">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                    کیف پول
+                </button>
+                <button onclick="switchTab('referral')" id="nav-referral" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all whitespace-nowrap">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    زیرمجموعه
+                </button>
+                <button onclick="switchTab('backend')" id="nav-backend" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all whitespace-nowrap">
+                    <i data-lucide="server-cog" class="w-4 h-4 text-amber-400"></i>
+                    بک‌اند Node.js
+                </button>
+            </nav>
+
+            <!-- نمایش سریع موجودی در هدر -->
+            <div class="flex items-center gap-3">
+                <div class="bg-crypto-card border border-crypto-border rounded-xl px-3 py-1.5 flex items-center gap-2.5 shadow-inner">
+                    <div class="w-6 h-6 rounded-full bg-crypto-usdt/20 text-crypto-usdt flex items-center justify-center font-bold text-xs">
+                        ₮
+                    </div>
+                    <div class="text-left">
+                        <span id="header-balance" class="font-bold text-sm sm:text-base text-white font-mono">12.450</span>
+                        <span class="text-xs text-crypto-usdt font-semibold mr-1">USDT</span>
+                    </div>
+                </div>
+                <button onclick="switchTab('wallet')" class="p-2 rounded-xl bg-crypto-primary/10 text-crypto-primary hover:bg-crypto-primary hover:text-crypto-dark transition-colors" title="برداشت موجودی">
+                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8">
+        
+        <!-- بخش ۱: داشبورد آماری کاربر -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <!-- کارت موجودی کل -->
+            <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group hover:border-crypto-primary/40 transition-all">
+                <div class="absolute -left-4 -bottom-4 w-24 h-24 bg-crypto-usdt/10 rounded-full blur-xl group-hover:bg-crypto-usdt/20 transition-all"></div>
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">موجودی قابل برداشت</p>
+                        <h3 class="text-2xl font-black text-white mt-1 font-mono flex items-baseline gap-1">
+                            <span id="stat-balance">12.450</span>
+                            <span class="text-xs font-sans text-crypto-usdt font-bold">USDT</span>
+                        </h3>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-crypto-usdt/15 text-crypto-usdt">
+                        <i data-lucide="coins" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-crypto-border/60">
+                    <span>معادل توکن داخلی:</span>
+                    <span id="stat-tokens" class="text-crypto-primary font-mono font-bold">12,450 CTK</span>
+                </div>
+            </div>
+
+            <!-- کارت وظایف انجام شده -->
+            <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group hover:border-crypto-accent/40 transition-all">
+                <div class="absolute -left-4 -bottom-4 w-24 h-24 bg-crypto-accent/10 rounded-full blur-xl group-hover:bg-crypto-accent/20 transition-all"></div>
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">وظایف انجام شده</p>
+                        <h3 class="text-2xl font-black text-white mt-1 font-mono">
+                            <span id="stat-completed">18</span>
+                            <span class="text-xs font-sans text-gray-400 font-normal">تسک</span>
+                        </h3>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-crypto-accent/15 text-crypto-accent">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="w-full bg-crypto-dark rounded-full h-1.5 mt-3 overflow-hidden">
+                    <div id="daily-progress-bar" class="bg-crypto-accent h-1.5 rounded-full transition-all duration-500" style="width: 60%"></div>
+                </div>
+                <p class="text-[11px] text-gray-400 mt-1.5 flex justify-between">
+                    <span>هدف روزانه:</span>
+                    <span id="daily-goal-text">18 / 30 تسک</span>
+                </p>
+            </div>
+
+            <!-- کارت سطح کاربری و ضریب پاداش -->
+            <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group hover:border-crypto-secondary/40 transition-all">
+                <div class="absolute -left-4 -bottom-4 w-24 h-24 bg-crypto-secondary/15 rounded-full blur-xl group-hover:bg-crypto-secondary/25 transition-all"></div>
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">سطح حساب کاربری</p>
+                        <h3 class="text-xl font-black text-white mt-1 flex items-center gap-2">
+                            <span id="stat-level">نقره‌ای (سطح ۲)</span>
+                        </h3>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-crypto-secondary/20 text-purple-400">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-2 border-t border-crypto-border/60">
+                    <span class="text-gray-400">ضریب پاداش فعلی:</span>
+                    <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-bold">+15% بونوس</span>
+                </div>
+            </div>
+
+            <!-- کارت درآمد زیرمجموعه‌گیری -->
+            <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group hover:border-crypto-primary/40 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">پورسانت زیرمجموعه‌ها</p>
+                        <h3 class="text-2xl font-black text-white mt-1 font-mono flex items-baseline gap-1">
+                            <span id="stat-ref-earn">3.200</span>
+                            <span class="text-xs font-sans text-crypto-usdt font-bold">USDT</span>
+                        </h3>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-crypto-primary/15 text-crypto-primary">
+                        <i data-lucide="user-plus" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-crypto-border/60">
+                    <span>تعداد دوستان فعال:</span>
+                    <span class="text-white font-bold">7 نفر (20% پورسانت)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- نوار وضعیت پایداری مالی و استخر درآمد (Revenue Pool Telemetry Bar) -->
+        <section class="mb-6 glass-panel rounded-2xl p-4 border border-crypto-border/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                        مدل خودکفای تامین مالی از تبلیغات
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-crypto-primary/15 text-crypto-primary font-mono">Zero Out-of-Pocket</span>
+                    </h4>
+                    <p class="text-[11px] text-gray-400">جوایز کاربران و کارمزدها مستقیماً از استخر درآمد تبلیغات تامین می‌شود و سود خالص به کیف پول مدیر می‌رود.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center lg:text-right bg-crypto-dark/80 p-2.5 rounded-xl border border-crypto-border/60">
+                <div>
+                    <span class="text-[10px] text-gray-400 block">استخر پاداش کاربران</span>
+                    <span id="pool-user-display" class="text-xs sm:text-sm font-mono font-bold text-crypto-usdt">45.000 USDT</span>
+                </div>
+                <div class="border-r border-crypto-border/60 pr-2 sm:pr-4">
+                    <span class="text-[10px] text-gray-400 block">ذخیره کارمزد شبکه</span>
+                    <span id="pool-fee-display" class="text-xs sm:text-sm font-mono font-bold text-amber-400">3.500 USDT</span>
+                </div>
+                <div class="border-r border-crypto-border/60 pr-2 sm:pr-4">
+                    <span class="text-[10px] text-gray-400 block">سود خالص مدیر (شما)</span>
+                    <span id="pool-admin-display" class="text-xs sm:text-sm font-mono font-bold text-crypto-primary">21.000 USDT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- تب ۱: لیست وظایف (PTC & Micro-Tasks) -->
+        <div id="tab-tasks" class="tab-content block">
+            <!-- هدر بخش وظایف و فیلترها -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full crypto-gradient-bg inline-block"></span>
+                        وظایف قابل انجام امروز
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">روی هر وظیفه کلیک کنید و تا پایان زمان شمارش معکوس صبر کنید تا پاداش به کیف پول شما واریز شود.</p>
+                </div>
+
+                <!-- فیلتر دسته‌بندی وظایف -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                    <button onclick="filterTasks('all')" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-medium bg-crypto-primary text-crypto-dark font-bold transition-all whitespace-nowrap">
+                        همه وظایف
+                    </button>
+                    <button onclick="filterTasks('ptc')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-crypto-card text-gray-300 border border-crypto-border hover:border-crypto-primary/50 transition-all whitespace-nowrap">
+                        بازدید سایت (PTC)
+                    </button>
+                    <button onclick="filterTasks('social')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-crypto-card text-gray-300 border border-crypto-border hover:border-crypto-primary/50 transition-all whitespace-nowrap">
+                        شبکه‌های اجتماعی
+                    </button>
+                    <button onclick="filterTasks('survey')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-crypto-card text-gray-300 border border-crypto-border hover:border-crypto-primary/50 transition-all whitespace-nowrap">
+                        نظرسنجی و ویدیو
+                    </button>
+                </div>
+            </div>
+
+            <!-- گرید کارت‌های وظایف -->
+            <div id="tasks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- کارت‌ها توسط جاوااسکریپت رندر می‌شوند -->
+            </div>
+        </div>
+
+        <!-- تب ۱.۵: دریافت رایگان ۴ دقیقه‌ای (Crypto Faucet) -->
+        <div id="tab-faucet" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- کارت اصلی تایمر و دریافت پاداش -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 w-full h-1 crypto-gradient-bg"></div>
+                    <div class="absolute -left-16 -top-16 w-48 h-48 bg-crypto-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crypto-primary/15 text-crypto-primary text-xs font-bold">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                پاداش زمانی هر ۴ دقیقه
+                            </span>
+                            <span id="faucet-status-pill" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                آماده دریافت پاداش
+                            </span>
+                        </div>
+
+                        <h2 class="text-2xl font-black text-white mb-2">فواست هوشمند ارز دیجیتال (Crypto Faucet)</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                            بدون نیاز به انجام هیچ وظیفه اضافی، هر <strong class="text-white">۴ دقیقه یکبار</strong> به این بخش سر بزنید و سهمیه تتر (USDT) رایگان خود را همراه با بونوس سطح کاربری دریافت کنید.
+                        </p>
+                    </div>
+
+                    <!-- باکس تایمر و دایره پیشرفت -->
+                    <div class="my-8 bg-crypto-dark/90 border border-crypto-border rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-around gap-6">
+                        <!-- تایمر دایره‌ای SVG -->
+                        <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" stroke="#1C2331" stroke-width="8" fill="transparent" />
+                                <circle id="faucet-circle-progress" cx="60" cy="60" r="52" stroke="#00F5D4" stroke-width="8" fill="transparent"
+                                    stroke-dasharray="326.72" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-1000 ease-linear" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-[10px] text-gray-400 mb-0.5">زمان باقی‌مانده</span>
+                                <span id="faucet-timer-display" class="text-2xl font-black font-mono text-white tracking-wider">00:00</span>
+                            </div>
+                        </div>
+
+                        <!-- اطلاعات پاداش فعلی -->
+                        <div class="text-center sm:text-right space-y-3 flex-grow">
+                            <div class="bg-crypto-card/80 p-3.5 rounded-xl border border-crypto-border/70">
+                                <span class="text-xs text-gray-400 block mb-1">پاداش پایه هر ۴ دقیقه:</span>
+                                <div class="flex items-center justify-center sm:justify-start gap-2">
+                                    <span class="text-lg font-bold font-mono text-white">0.025 USDT</span>
+                                    <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">+15% بونوس</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs px-1">
+                                <span class="text-gray-400">مجموع دریافتی نهایی شما:</span>
+                                <span id="faucet-final-reward" class="text-base font-black font-mono text-crypto-primary">+0.029 USDT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- دکمه دریافت پاداش -->
+                    <button id="faucet-claim-btn" onclick="claimFaucetReward()" 
+                        class="w-full py-4 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-base shadow-lg shadow-crypto-primary/25 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>دریافت پاداش رایگان USDT</span>
+                    </button>
+
+                    <!-- جایگاه بنر تبلیغاتی شبیه‌سازی‌شده برای درآمدزایی بدون هزینه ادمین -->
+                    <div class="mt-6 pt-5 border-t border-crypto-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-crypto-dark/90 border border-dashed border-crypto-accent/40 rounded-xl p-3 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-crypto-accent/15 text-crypto-accent font-mono">A-ADS / Banner 468x60</span>
+                                <p class="text-xs font-bold text-white mt-1">استخر نقدینگی تتر با سود سالانه ۲۴٪</p>
+                                <span class="text-[10px] text-gray-400">درآمد CPM/CPC مستقیم برای صاحب سایت</span>
+                            </div>
+                            <button onclick="simulateAdImpression('A-ADS')" class="px-2.5 py-1.5 rounded-lg bg-crypto-accent/15 text-crypto-accent hover:bg-crypto-accent hover:text-crypto-dark text-[11px] font-bold transition-colors shrink-0">
+                                تست کلیک
+                            </button>
+                        </div>
+
+                        <div class="bg-crypto-dark/90 border border-dashed border-crypto-secondary/50 rounded-xl p-3 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-crypto-secondary/20 text-purple-300 font-mono">Coinzilla / Native Ad</span>
+                                <p class="text-xs font-bold text-white mt-1">ربات معامله‌گر خودکار اسپات و فیوچرز</p>
+                                <span class="text-[10px] text-gray-400">تامین هزینه فواست ۴ دقیقه‌ای از تبلیغات</span>
+                            </div>
+                            <button onclick="simulateAdImpression('Coinzilla')" class="px-2.5 py-1.5 rounded-lg bg-crypto-secondary/20 text-purple-300 hover:bg-crypto-secondary hover:text-white text-[11px] font-bold transition-colors shrink-0">
+                                تست کلیک
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تاریخچه دریافت‌های فواست و آمار -->
+                <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-crypto-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-crypto-border">
+                            <h3 class="font-bold text-base text-white flex items-center gap-2">
+                                <i data-lucide="history" class="w-5 h-5 text-crypto-primary"></i>
+                                تاریخچه دریافت‌های ۴ دقیقه‌ای
+                            </h3>
+                            <span id="faucet-total-claims-badge" class="text-xs bg-crypto-dark px-2.5 py-1 rounded-lg text-crypto-primary font-mono border border-crypto-border">
+                                0 دریافت
+                            </span>
+                        </div>
+
+                        <!-- آمار خلاصه فواست -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div class="bg-crypto-dark p-3.5 rounded-xl border border-crypto-border/60">
+                                <span class="text-[11px] text-gray-400 block">مجموع درآمد از فواست</span>
+                                <span id="faucet-total-earned" class="text-lg font-black font-mono text-crypto-usdt mt-1 block">0.000 USDT</span>
+                            </div>
+                            <div class="bg-crypto-dark p-3.5 rounded-xl border border-crypto-border/60">
+                                <span class="text-[11px] text-gray-400 block">دوره زمانی شارژ</span>
+                                <span class="text-lg font-black font-mono text-white mt-1 block">هر ۴ دقیقه</span>
+                            </div>
+                        </div>
+
+                        <!-- لیست تاریخچه -->
+                        <div class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1" id="faucet-history-list">
+                            <!-- آیتم‌ها توسط جاوااسکریپت پر می‌شوند -->
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-crypto-border/60 text-[11px] text-gray-400 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-crypto-accent shrink-0"></i>
+                        <span>تایمر به صورت خودکار ذخیره می‌شود و حتی با بستن یا رفرش کردن صفحه نیز به شمارش ادامه می‌دهد.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تب جدید: ثبت تبلیغ و شارژ کمپین (Advertiser Campaign Portal) -->
+        <div id="tab-advertise" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- فرم ایجاد کمپین تبلیغاتی -->
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 border border-crypto-border">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="megaphone" class="w-5 h-5 text-crypto-accent"></i>
+                            ثبت وظیفه جدید و شارژ کمپین (USDT)
+                        </h2>
+                        <span class="text-[11px] px-2.5 py-1 rounded-lg bg-crypto-accent/15 text-crypto-accent font-bold">تامین بودجه خودکار</span>
+                    </div>
+
+                    <form id="campaign-form" onsubmit="handleCreateCampaign(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1.5">عنوان وظیفه / کمپین</label>
+                            <input type="text" id="camp-title" required placeholder="مثال: بازدید از کانال رسمی پروژه Arbitrum"
+                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-crypto-primary">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5">دسته‌بندی وظیفه</label>
+                                <select id="camp-category" class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-crypto-primary">
+                                    <option value="ptc">بازدید سایت (PTC)</option>
+                                    <option value="social">شبکه‌های اجتماعی</option>
+                                    <option value="survey">نظرسنجی و ویدیو</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5">مدت زمان شمارش (ثانیه)</label>
+                                <input type="number" id="camp-duration" min="5" max="60" value="10" required
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-crypto-primary">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1.5">لینک مقصد (URL)</label>
+                            <input type="url" id="camp-url" required placeholder="https://example.com/offer" dir="ltr"
+                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white font-mono text-left placeholder-gray-600 focus:outline-none focus:border-crypto-primary">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5">پاداش هر کلیک به کاربر (USDT)</label>
+                                <input type="number" id="camp-reward" step="0.01" min="0.02" value="0.20" required oninput="updateCampaignCostPreview()"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-crypto-primary">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5">تعداد کلیک / انجام وظیفه</label>
+                                <input type="number" id="camp-clicks" min="5" max="10000" value="20" required oninput="updateCampaignCostPreview()"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-crypto-primary">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1.5">منبع شارژ کمپین</label>
+                            <select id="camp-funding-source" class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-crypto-primary">
+                                <option value="gateway">واریز مستقیم از درگاه کریپتویی (USDT - شبیه‌سازی پرداخت تبلیغ‌دهنده)</option>
+                                <option value="user_balance">کسر از موجودی داخلی حساب فعلی</option>
+                            </select>
+                        </div>
+
+                        <!-- پیش‌نمایش محاسبه هزینه و تقسیم خودکار درآمد -->
+                        <div class="bg-crypto-dark/90 rounded-xl p-4 border border-crypto-border space-y-2 text-xs">
+                            <div class="flex justify-between text-gray-300 font-bold text-sm pb-2 border-b border-crypto-border">
+                                <span>کل بودجه مورد نیاز کمپین:</span>
+                                <span id="camp-total-cost" class="font-mono text-crypto-primary">4.000 USDT</span>
+                            </div>
+                            <div class="flex justify-between text-gray-400">
+                                <span>سهم استخر پاداش کاربران (<span id="camp-split-user-pct">65</span>٪):</span>
+                                <span id="camp-split-user-amt" class="font-mono text-crypto-usdt">2.600 USDT</span>
+                            </div>
+                            <div class="flex justify-between text-gray-400">
+                                <span>ذخیره کارمزد شبکه و درگاه (<span id="camp-split-fee-pct">5</span>٪):</span>
+                                <span id="camp-split-fee-amt" class="font-mono text-amber-400">0.200 USDT</span>
+                            </div>
+                            <div class="flex justify-between text-gray-400">
+                                <span>سود خالص کیف پول شما (<span id="camp-split-admin-pct">30</span>٪):</span>
+                                <span id="camp-split-admin-amt" class="font-mono text-purple-300 font-bold">1.200 USDT</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            شارژ کمپین و انتشار فوری در لیست وظایف
+                        </button>
+                    </form>
+                </div>
+
+                <!-- لیست کمپین‌های فعال و وضعیت بودجه -->
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 border border-crypto-border flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-crypto-primary"></i>
+                            وضعیت بودجه کمپین‌ها
+                        </h2>
+                        <span class="text-xs text-gray-400 bg-crypto-dark px-3 py-1 rounded-lg border border-crypto-border">کنترل خودکار بودجه</span>
+                    </div>
+
+                    <div id="campaigns-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+                        <!-- کمپین‌ها توسط جاوااسکریپت رندر می‌شوند -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تب جدید: مدیریت درآمد و کیف پول ادمین (Admin & Revenue Pool Control) -->
+        <div id="tab-admin" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- کارت سود ادمین و برداشت به کیف پول شخصی -->
+                <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-crypto-border space-y-5">
+                    <div class="flex items-center justify-between border-b border-crypto-border pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-purple-400"></i>
+                                کیف پول و سود خالص مدیر
+                            </h2>
+                            <p class="text-[11px] text-gray-400 mt-0.5">دریافت درصد سود از درآمد تبلیغات بدون هزینه شخصی</p>
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 font-bold">Admin</span>
+                    </div>
+
+                    <!-- باکس سود قابل برداشت ادمین -->
+                    <div class="bg-crypto-dark rounded-2xl p-5 border border-purple-500/30 relative overflow-hidden">
+                        <span class="text-xs text-gray-400 block">سود خالص انباشته در کیف پول ادمین:</span>
+                        <div class="flex items-baseline justify-between mt-2">
+                            <span id="admin-profit-balance" class="text-3xl font-black font-mono text-crypto-primary">21.000</span>
+                            <span class="text-sm font-bold text-crypto-usdt">USDT</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-2 font-mono truncate" dir="ltr" id="admin-wallet-preview">
+                            Wallet: TAdminWallet9876543210TRC20
+                        </p>
+                    </div>
+
+                    <!-- دکمه برداشت سود ادمین -->
+                    <button onclick="withdrawAdminProfit()" class="w-full py-3.5 rounded-xl crypto-purple-bg text-white font-extrabold text-sm shadow-lg shadow-crypto-secondary/25 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-down-to-line" class="w-5 h-5"></i>
+                        تسویه سود خالص به کیف پول ادمین
+                    </button>
+
+                    <!-- تنظیمات کیف پول ادمین و درگاه -->
+                    <div class="space-y-3 pt-2 border-t border-crypto-border/70">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">آدرس کیف پول USDT شما (دریافت سود)</label>
+                            <input type="text" id="admin-wallet-input" value="TAdminWallet9876543210TRC20" dir="ltr"
+                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-3.5 py-2 text-xs text-white font-mono text-left focus:outline-none focus:border-crypto-primary">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">درگاه پرداخت پیشنهادی</label>
+                                <select id="admin-gateway-select" class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-crypto-primary">
+                                    <option value="NOWPayments">NOWPayments API</option>
+                                    <option value="Plisio">Plisio Crypto Gateway</option>
+                                    <option value="CoinPayments">CoinPayments IPN</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">حداقل برداشت کاربر (USDT)</label>
+                                <input type="number" id="admin-min-withdraw" step="0.5" min="1" value="2.0"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-crypto-primary">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تنظیمات درصد تقسیم درآمد و مکانیزم‌های پایداری -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 border border-crypto-border space-y-5">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 border-b border-crypto-border pb-4">
+                        <i data-lucide="sliders" class="w-5 h-5 text-crypto-primary"></i>
+                        تنظیم درصد تقسیم درآمد (Revenue Split) و حفاظت مالی
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
+                            <label class="block text-xs text-gray-400 mb-1">سهم استخر کاربران (٪)</label>
+                            <input type="number" id="split-user-pct" min="10" max="90" value="65" oninput="validateSplitPercentages('user')"
+                                class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-crypto-usdt focus:outline-none focus:border-crypto-primary">
+                            <span class="text-[10px] text-gray-500 mt-1 block">پرداخت تسک‌ها و فواست</span>
+                        </div>
+
+                        <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
+                            <label class="block text-xs text-gray-400 mb-1">ذخیره کارمزد شبکه (٪)</label>
+                            <input type="number" id="split-fee-pct" min="0" max="30" value="5" oninput="validateSplitPercentages('fee')"
+                                class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-amber-400 focus:outline-none focus:border-crypto-primary">
+                            <span class="text-[10px] text-gray-500 mt-1 block">کارمزد درگاه و انتقال</span>
+                        </div>
+
+                        <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
+                            <label class="block text-xs text-gray-400 mb-1">سود خالص شما (٪)</label>
+                            <input type="number" id="split-admin-pct" min="0" max="80" value="30" oninput="validateSplitPercentages('admin')"
+                                class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-crypto-primary focus:outline-none focus:border-crypto-primary">
+                            <span class="text-[10px] text-gray-500 mt-1 block">درآمد خالص صاحب سایت</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-crypto-dark/70 px-4 py-2.5 rounded-xl border border-crypto-border/60 text-xs">
+                        <span class="text-gray-400">مجموع درصدها باید دقیقاً ۱۰۰٪ باشد:</span>
+                        <span id="split-sum-badge" class="font-mono font-bold text-emerald-400">مجموع: 100% (متعادل)</span>
+                    </div>
+
+                    <!-- وضعیت استخرهای مالی -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-crypto-dark p-3.5 rounded-xl border border-crypto-border/70">
+                            <span class="text-[11px] text-gray-400 block">کل ورودی درآمد تبلیغات</span>
+                            <span id="admin-total-inflow" class="text-lg font-black font-mono text-white mt-0.5 block">69.500 USDT</span>
+                        </div>
+                        <div class="bg-crypto-dark p-3.5 rounded-xl border border-crypto-border/70">
+                            <span class="text-[11px] text-gray-400 block">موجودی استخر پاداش کاربران</span>
+                            <span id="admin-user-pool" class="text-lg font-black font-mono text-crypto-usdt mt-0.5 block">45.000 USDT</span>
+                        </div>
+                    </div>
+
+                    <!-- محافظ‌های ضدتقلب و پایداری -->
+                    <div class="space-y-2.5 pt-2">
+                        <h3 class="text-xs font-bold text-gray-300">مکانیزم‌های پایداری و ضدتقلب:</h3>
+                        <label class="flex items-center justify-between bg-crypto-dark/80 p-3 rounded-xl border border-crypto-border/60 cursor-pointer text-xs">
+                            <span class="text-gray-200">تعدیل خودکار پاداش فواست در صورت کاهش استخر</span>
+                            <input type="checkbox" id="safeguard-dynamic-faucet" checked class="accent-crypto-primary w-4 h-4">
+                        </label>
+                        <label class="flex items-center justify-between bg-crypto-dark/80 p-3 rounded-xl border border-crypto-border/60 cursor-pointer text-xs">
+                            <span class="text-gray-200">قفل برداشت زیر حداقل نصاب و بررسی آدرس کیف پول</span>
+                            <input type="checkbox" id="safeguard-withdraw-lock" checked class="accent-crypto-primary w-4 h-4">
+                        </label>
+                    </div>
+
+                    <button onclick="saveAdminSettings()" class="w-full py-3 rounded-xl bg-crypto-card hover:bg-crypto-cardHover border border-crypto-primary/50 text-crypto-primary font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        ذخیره تنظیمات مالی و کیف پول ادمین
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تب ۲: کیف پول و برداشت (Wallet & Withdraw) -->
+        <div id="tab-wallet" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- فرم ثبت درخواست برداشت -->
+                <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-crypto-border">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-5">
+                        <i data-lucide="send" class="w-5 h-5 text-crypto-primary"></i>
+                        برداشت آنی ارز دیجیتال
+                    </h2>
+
+                    <form id="withdraw-form" onsubmit="handleWithdraw(event)" class="space-y-4">
+                        <!-- انتخاب شبکه انتقال -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-2">انتخاب شبکه انتقال (Network)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="network" value="TRC20" class="peer sr-only" checked onchange="updateFee()">
+                                    <div class="p-3 rounded-xl bg-crypto-dark border border-crypto-border peer-checked:border-crypto-primary peer-checked:bg-crypto-primary/10 transition-all flex items-center justify-between">
+                                        <div>
+                                            <div class="text-sm font-bold text-white">TRC20</div>
+                                            <div class="text-[10px] text-gray-400">شبکه ترون (Tron)</div>
+                                        </div>
+                                        <span class="text-xs font-mono text-crypto-primary bg-crypto-primary/10 px-2 py-0.5 rounded">کارمزد: 0.5$</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="network" value="BEP20" class="peer sr-only" onchange="updateFee()">
+                                    <div class="p-3 rounded-xl bg-crypto-dark border border-crypto-border peer-checked:border-crypto-primary peer-checked:bg-crypto-primary/10 transition-all flex items-center justify-between">
+                                        <div>
+                                            <div class="text-sm font-bold text-white">BEP20</div>
+                                            <div class="text-[10px] text-gray-400">بایننس اسمارت چین</div>
+                                        </div>
+                                        <span class="text-xs font-mono text-crypto-primary bg-crypto-primary/10 px-2 py-0.5 rounded">کارمزد: 0.2$</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- آدرس کیف پول -->
+                        <div>
+                            <label for="wallet-address" class="block text-xs font-medium text-gray-300 mb-1.5">آدرس کیف پول مقصد (USDT)</label>
+                            <div class="relative">
+                                <input type="text" id="wallet-address" required placeholder="مثال: T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb" 
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-gray-600 focus:outline-none focus:border-crypto-primary transition-colors text-left" dir="ltr">
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-1">لطفاً از صحت آدرس و تطابق آن با شبکه انتخابی مطمئن شوید.</p>
+                        </div>
+
+                        <!-- مبلغ برداشت -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="withdraw-amount" class="text-xs font-medium text-gray-300">مبلغ برداشت (USDT)</label>
+                                <button type="button" onclick="setMaxWithdraw()" class="text-xs text-crypto-primary hover:underline font-medium">انتخاب کل موجودی</button>
+                            </div>
+                            <div class="relative">
+                                <input type="number" id="withdraw-amount" step="0.01" min="2" required placeholder="حداقل برداشت: 2.00 USDT" 
+                                    oninput="calculateNetReceive()"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-gray-600 focus:outline-none focus:border-crypto-primary transition-colors">
+                                <span class="absolute left-3 top-3 text-xs font-bold text-crypto-usdt bg-crypto-usdt/10 px-2 py-0.5 rounded">USDT</span>
+                            </div>
+                        </div>
+
+                        <!-- خلاصه تراکنش -->
+                        <div class="bg-crypto-dark/80 rounded-xl p-3.5 border border-crypto-border/60 space-y-2 text-xs">
+                            <div class="flex justify-between text-gray-400">
+                                <span>کارمزد شبکه:</span>
+                                <span id="network-fee-display" class="font-mono text-gray-200">0.50 USDT</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-sm pt-2 border-t border-crypto-border">
+                                <span class="text-gray-300">مبلغ خالص دریافتی شما:</span>
+                                <span id="net-receive-display" class="font-mono text-crypto-primary">0.00 USDT</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            ثبت درخواست برداشت
+                        </button>
+                    </form>
+                </div>
+
+                <!-- تاریخچه تراکنش‌ها -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 border border-crypto-border flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="history" class="w-5 h-5 text-crypto-accent"></i>
+                            تاریخچه تراکنش‌ها و برداشت‌ها
+                        </h2>
+                        <span class="text-xs text-gray-400 bg-crypto-dark px-3 py-1 rounded-lg border border-crypto-border">به‌روزرسانی آنی</span>
+                    </div>
+
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="border-b border-crypto-border text-xs text-gray-400">
+                                    <th class="pb-3 font-medium">نوع تراکنش</th>
+                                    <th class="pb-3 font-medium">شبکه / جزئیات</th>
+                                    <th class="pb-3 font-medium">مبلغ</th>
+                                    <th class="pb-3 font-medium">تاریخ</th>
+                                    <th class="pb-3 font-medium">وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-list" class="divide-y divide-crypto-border/50 text-sm">
+                                <!-- ردیف‌های تراکنش توسط جاوااسکریپت پر می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تب ۳: زیرمجموعه‌گیری (Referral System) -->
+        <div id="tab-referral" class="tab-content hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 crypto-gradient-bg"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crypto-primary/10 text-crypto-primary text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            کسب درآمد غیرفعال و دائمی
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                            دوستان خود را دعوت کنید و <span class="crypto-gradient-text">۲۰٪ از درآمد آن‌ها</span> را مادام‌العمر دریافت کنید!
+                        </h2>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            با اشتراک‌گذاری لینک دعوت اختصاصی خود در شبکه‌های اجتماعی، گروه‌های تلگرامی یا بین دوستان، به ازای هر وظیفه‌ای که زیرمجموعه‌های شما انجام دهند، ۲۰ درصد پاداش بدون کسر از موجودی آن‌ها به کیف پول شما واریز می‌شود.
+                        </p>
+
+                        <!-- باکس کپی کردن لینک دعوت -->
+                        <div class="bg-crypto-dark p-4 rounded-2xl border border-crypto-border">
+                            <label class="block text-xs text-gray-400 mb-2">لینک دعوت اختصاصی شما:</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="referral-link-input" readonly value="https://cryptotask.io/ref/USR89420" 
+                                    class="flex-grow bg-crypto-card border border-crypto-border rounded-xl px-4 py-3 text-sm text-crypto-primary font-mono text-left focus:outline-none" dir="ltr">
+                                <button onclick="copyReferralLink()" class="px-6 py-3 rounded-xl crypto-gradient-bg text-crypto-dark font-bold text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 shrink-0">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    کپی لینک دعوت
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- کارت آمار زیرمجموعه‌ها -->
+                    <div class="lg:col-span-5 bg-crypto-dark/90 rounded-2xl p-6 border border-crypto-border space-y-4">
+                        <h3 class="font-bold text-white text-base border-b border-crypto-border pb-3">عملکرد شبکه شما</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-crypto-card p-4 rounded-xl border border-crypto-border/60">
+                                <span class="text-xs text-gray-400 block">کل دعوت‌شده‌ها</span>
+                                <span class="text-2xl font-black text-white font-mono mt-1 block">7 نفر</span>
+                            </div>
+                            <div class="bg-crypto-card p-4 rounded-xl border border-crypto-border/60">
+                                <span class="text-xs text-gray-400 block">درصد پورسانت</span>
+                                <span class="text-2xl font-black text-crypto-primary font-mono mt-1 block">20%</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <p class="text-xs text-gray-400 font-medium">آخرین زیرمجموعه‌های فعال:</p>
+                            <div class="flex items-center justify-between text-xs bg-crypto-card/60 p-2.5 rounded-lg">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-crypto-secondary/30 text-purple-300 flex items-center justify-center font-bold">A</div>
+                                    <span class="text-gray-200 font-mono">Ali_Crypto99</span>
+                                </div>
+                                <span class="text-crypto-usdt font-mono">+1.45 USDT</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs bg-crypto-card/60 p-2.5 rounded-lg">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-crypto-accent/30 text-blue-300 flex items-center justify-center font-bold">S</div>
+                                    <span class="text-gray-200 font-mono">Sara_Trader</span>
+                                </div>
+                                <span class="text-crypto-usdt font-mono">+0.95 USDT</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs bg-crypto-card/60 p-2.5 rounded-lg">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-crypto-primary/30 text-teal-300 flex items-center justify-center font-bold">M</div>
+                                    <span class="text-gray-200 font-mono">Mehdi_Web3</span>
+                                </div>
+                                <span class="text-crypto-usdt font-mono">+0.80 USDT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تب جدید: کد بک‌اند آماده Node.js + Express + NOWPayments -->
+        <div id="tab-backend" class="tab-content hidden">
+            <div class="glass-panel rounded-2xl p-6 border border-crypto-border space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-crypto-border pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="server-cog" class="w-5 h-5 text-amber-400"></i>
+                            کد بک‌اند واقعی (Node.js + Express + Webhook تقسیم درآمد)
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-1">
+                            این کد سمت سرور واریزهای تبلیغ‌دهندگان را دریافت کرده، ۶۵٪ به استخر کاربران، ۵٪ به ذخیره کارمزد و ۳۰٪ را به کیف پول شما اختصاص می‌دهد و تایمر ۴ دقیقه‌ای را در سرور بررسی می‌کند.
+                        </p>
+                    </div>
+                    <button onclick="copyBackendCode()" class="px-4 py-2.5 rounded-xl crypto-gradient-bg text-crypto-dark font-bold text-xs hover:opacity-95 transition-all flex items-center gap-2 shrink-0">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        کپی کد سرور
+                    </button>
+                </div>
+
+                <pre id="backend-code-block" class="bg-crypto-dark border border-crypto-border rounded-xl p-4 text-xs text-emerald-300 font-mono overflow-x-auto leading-relaxed max-h-[520px]" dir="ltr"><code>// server.js - Self-Sustaining PTC & 4-Min Faucet Backend (Node.js + Express)
+const express = require('express');
+const crypto = require('crypto');
+const app = express();
+app.use(express.json());
+
+// تنظیمات مالی و کیف پول مدیر (از متغیرهای محیطی .env بخوانید)
+const CONFIG = {
+  ADMIN_USDT_WALLET: process.env.ADMIN_WALLET || 'TAdminWallet9876543210TRC20',
+  IPN_SECRET: process.env.NOWPAYMENTS_IPN_SECRET || 'your_ipn_secret_here',
+  SPLIT: {
+    userPool: 0.65,   // ۶۵٪ استخر پاداش کاربران
+    feeReserve: 0.05, // ۵٪ ذخیره کارمزد شبکه و درگاه
+    adminProfit: 0.30 // ۳۰٪ سود خالص مدیر
+  },
+  FAUCET_COOLDOWN_MS: 4 * 60 * 1000, // ۴ دقیقه
+  FAUCET_BASE_USDT: 0.025,
+  MIN_WITHDRAW_USDT: 2.0
+};
+
+// دیتابیس در حافظه (در نسخه واقعی از PostgreSQL یا MongoDB استفاده کنید)
+const db = {
+  pools: { userPool: 45.0, feeReserve: 3.5, adminProfit: 21.0 },
+  users: {
+    'user_1': { balance: 12.45, lastFaucetClaim: 0, bonusMultiplier: 1.15 }
+  },
+  campaigns: []
+};
+
+// ۱. وب‌هوک دریافت پرداخت تبلیغ‌دهنده و تقسیم خودکار درآمد
+app.post('/api/webhook/campaign-deposit', (req, res) => {
+  const { campaignId, title, rewardPerClick, clicks, paidAmountUsdt } = req.body;
+  const amount = Number(paidAmountUsdt);
+
+  if (!amount || amount &lt;= 0) {
+    return res.status(400).json({ ok: false, error: 'Invalid deposit amount' });
+  }
+
+  const userShare = +(amount * CONFIG.SPLIT.userPool).toFixed(4);
+  const feeShare = +(amount * CONFIG.SPLIT.feeReserve).toFixed(4);
+  const adminShare = +(amount * CONFIG.SPLIT.adminProfit).toFixed(4);
+
+  db.pools.userPool = +(db.pools.userPool + userShare).toFixed(4);
+  db.pools.feeReserve = +(db.pools.feeReserve + feeShare).toFixed(4);
+  db.pools.adminProfit = +(db.pools.adminProfit + adminShare).toFixed(4);
+
+  db.campaigns.push({
+    id: campaignId || `CMP-${Date.now()}`,
+    title,
+    rewardPerClick: Number(rewardPerClick),
+    remainingClicks: Number(clicks),
+    remainingBudget: userShare,
+    status: 'active'
+  });
+
+  return res.json({
+    ok: true,
+    split: { userShare, feeShare, adminShare },
+    pools: db.pools
+  });
+});
+
+// ۲. دریافت پاداش فواست ۴ دقیقه‌ای با بررسی زمان در سمت سرور
+app.post('/api/faucet/claim', (req, res) => {
+  const userId = req.body.userId || 'user_1';
+  const user = db.users[userId];
+  if (!user) return res.status(404).json({ ok: false, error: 'User not found' });
+
+  const now = Date.now();
+  const elapsed = now - user.lastFaucetClaim;
+  if (elapsed &lt; CONFIG.FAUCET_COOLDOWN_MS) {
+    const remainingSec = Math.ceil((CONFIG.FAUCET_COOLDOWN_MS - elapsed) / 1000);
+    return res.status(429).json({ ok: false, error: 'Cooldown active', remainingSec });
+  }
+
+  const reward = +(CONFIG.FAUCET_BASE_USDT * user.bonusMultiplier).toFixed(4);
+  if (db.pools.userPool &lt; reward) {
+    return res.status(400).json({ ok: false, error: 'User pool empty; waiting for ad revenue' });
+  }
+
+  db.pools.userPool = +(db.pools.userPool - reward).toFixed(4);
+  user.balance = +(user.balance + reward).toFixed(4);
+  user.lastFaucetClaim = now;
+
+  return res.json({
+    ok: true,
+    reward,
+    balance: user.balance,
+    nextClaimAt: now + CONFIG.FAUCET_COOLDOWN_MS
+  });
+});
+
+// ۳. ثبت درخواست برداشت کاربر با قفل حداقل موجودی و بررسی استخر
+app.post('/api/withdraw', (req, res) => {
+  const { userId = 'user_1', amount, walletAddress, network = 'BEP20' } = req.body;
+  const user = db.users[userId];
+  const withdrawAmt = Number(amount);
+
+  if (!walletAddress || walletAddress.length &lt; 15) {
+    return res.status(400).json({ ok: false, error: 'Invalid wallet address' });
+  }
+  if (withdrawAmt &lt; CONFIG.MIN_WITHDRAW_USDT || user.balance &lt; withdrawAmt) {
+    return res.status(400).json({ ok: false, error: 'Insufficient balance or below minimum' });
+  }
+
+  const networkFee = network === 'TRC20' ? 0.5 : 0.2;
+  const netPayout = Math.max(0, +(withdrawAmt - networkFee).toFixed(4));
+
+  user.balance = +(user.balance - withdrawAmt).toFixed(4);
+  // در نسخه واقعی اینجا درخواست Payout به NOWPayments / Plisio ارسال می‌شود
+  return res.json({
+    ok: true,
+    network,
+    walletAddress,
+    netPayout,
+    adminWallet: CONFIG.ADMIN_USDT_WALLET
+  });
+});
+
+app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));</code></pre>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- منوی ناوبری پایین صفحه مخصوص موبایل -->
+    <nav class="xl:hidden fixed bottom-0 left-0 right-0 z-30 glass-panel border-t border-crypto-border px-1 py-2 flex justify-around items-center">
+        <button onclick="switchTab('tasks')" id="mob-nav-tasks" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 text-crypto-primary">
+            <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">وظایف</span>
+        </button>
+        <button onclick="switchTab('faucet')" id="mob-nav-faucet" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 text-gray-400 relative">
+            <span id="mob-faucet-dot" class="absolute top-1 right-2.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <i data-lucide="droplets" class="w-5 h-5"></i>
+            <span id="mob-nav-faucet-text" class="text-[10px] font-medium">رایگان</span>
+        </button>
+        <button onclick="switchTab('advertise')" id="mob-nav-advertise" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 text-gray-400">
+            <i data-lucide="megaphone" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">تبلیغ</span>
+        </button>
+        <button onclick="switchTab('admin')" id="mob-nav-admin" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 text-gray-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">مدیریت</span>
+        </button>
+        <button onclick="switchTab('wallet')" id="mob-nav-wallet" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 text-gray-400">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">کیف پول</span>
+        </button>
+    </nav>
+
+    <!-- مودال انجام وظیفه (شبیه‌ساز بازدید / تایمر شمارش معکوس / نظرسنجی) -->
+    <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-crypto-card border border-crypto-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all">
+            <!-- هدر مودال -->
+            <div class="p-4 bg-crypto-dark border-b border-crypto-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-crypto-primary animate-ping"></span>
+                    <h3 id="modal-task-title" class="font-bold text-sm sm:text-base text-white truncate max-w-[240px] sm:max-w-xs">در حال انجام وظیفه...</h3>
+                </div>
+                <button onclick="closeTaskModal()" class="text-gray-400 hover:text-white p-1 rounded-lg bg-crypto-card">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- بدنه مودال -->
+            <div class="p-6 text-center space-y-5">
+                <!-- بخش پیش‌نمایش محتوای تبلیغاتی یا سوال نظرسنجی -->
+                <div id="modal-preview-box" class="bg-crypto-dark rounded-xl p-5 border border-crypto-border/80 relative overflow-hidden">
+                    <div id="modal-task-icon" class="w-14 h-14 mx-auto rounded-2xl bg-crypto-primary/10 text-crypto-primary flex items-center justify-center mb-3">
+                        <i data-lucide="globe" class="w-7 h-7"></i>
+                    </div>
+                    <p id="modal-task-desc" class="text-sm text-gray-300 leading-relaxed mb-4">
+                        لطفاً این پنجره را نبندید. سیستم در حال بررسی بازدید شما از وب‌سایت هدف است.
+                    </p>
+                    
+                    <!-- بخش مخصوص نظرسنجی کوتاه (در صورت انتخاب تسک نظرسنجی نمایش داده می‌شود) -->
+                    <div id="survey-options-container" class="hidden text-right space-y-2 mt-4 pt-4 border-t border-crypto-border">
+                        <p class="text-xs font-bold text-crypto-primary mb-2">سوال تایید: کدام شبکه بلاکچین کارمزد کمتری برای انتقال تتر دارد؟</p>
+                        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-crypto-card border border-crypto-border cursor-pointer hover:border-crypto-primary/50">
+                            <input type="radio" name="survey_q" value="correct" class="accent-crypto-primary">
+                            <span class="text-xs text-gray-200">شبکه TRC20 و BEP20</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-crypto-card border border-crypto-border cursor-pointer hover:border-crypto-primary/50">
+                            <input type="radio" name="survey_q" value="wrong" class="accent-crypto-primary">
+                            <span class="text-xs text-gray-200">شبکه بیت‌کوین (BTC)</span>
+                        </label>
+                    </div>
+
+                    <!-- لینک شبیه‌سازی شده -->
+                    <div id="simulated-browser-bar" class="mt-3 bg-crypto-card/90 rounded-lg px-3 py-2 flex items-center justify-between text-xs text-gray-400 border border-crypto-border">
+                        <span class="flex items-center gap-1.5 text-emerald-400">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            اتصال امن برقرار است
+                        </span>
+                        <span id="modal-target-url" class="font-mono text-[11px] truncate max-w-[180px]" dir="ltr">https://partner-crypto.io</span>
+                    </div>
+                </div>
+
+                <!-- بخش تایمر شمارش معکوس -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-medium">
+                        <span class="text-gray-400">زمان باقی‌مانده تا تایید:</span>
+                        <span id="timer-seconds-text" class="text-crypto-primary font-mono font-bold text-sm">10 ثانیه</span>
+                    </div>
+                    <div class="w-full bg-crypto-dark rounded-full h-3 p-0.5 border border-crypto-border">
+                        <div id="timer-progress-bar" class="crypto-gradient-bg h-full rounded-full transition-all duration-1000 ease-linear" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- دکمه دریافت پاداش (ابتدا غیرفعال است تا تایمر تمام شود) -->
+                <button id="claim-reward-btn" disabled onclick="claimTaskReward()" 
+                    class="w-full py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-gray-700 text-gray-400 cursor-not-allowed">
+                    <i data-lucide="clock" class="w-4 h-4 animate-spin"></i>
+                    <span>لطفاً تا پایان شمارش صبر کنید...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- داده‌های اولیه و وضعیت برنامه (State) ---
+        let appState = {
+            balance: 12.450,
+            completedTasksCount: 18,
+            dailyGoal: 30,
+            bonusMultiplier: 1.15, // +15% سطح نقره‌ای
+            activeTask: null,
+            timerInterval: null,
+            currentFilter: 'all',
+            admin: {
+                walletAddress: 'TAdminWallet9876543210TRC20',
+                gateway: 'NOWPayments',
+                minWithdraw: 2.0,
+                totalAdInflow: 69.500,
+                userPool: 45.000,
+                feeReserve: 3.500,
+                adminProfit: 21.000,
+                split: {
+                    user: 65,
+                    fee: 5,
+                    admin: 30
+                }
+            },
+            campaigns: [
+                {
+                    id: 'CMP-101',
+                    title: 'بازدید از صرافی غیرمتمرکز NovaSwap',
+                    rewardPerClick: 0.150,
+                    totalClicks: 50,
+                    remainingClicks: 34,
+                    remainingBudget: 5.100,
+                    active: true
+                },
+                {
+                    id: 'CMP-102',
+                    title: 'عضویت در کانال تلگرام سیگنال کریپتو',
+                    rewardPerClick: 0.350,
+                    totalClicks: 30,
+                    remainingClicks: 22,
+                    remainingBudget: 7.700,
+                    active: true
+                }
+            ],
+            tasks: [
+                {
+                    id: 1,
+                    title: 'بازدید از صرافی غیرمتمرکز NovaSwap',
+                    category: 'ptc',
+                    categoryLabel: 'بازدید سایت (PTC)',
+                    reward: 0.150,
+                    duration: 8, // ثانیه
+                    icon: 'globe',
+                    url: 'https://novaswap.exchange/promo',
+                    desc: 'صفحه معرفی صرافی غیرمتمرکز NovaSwap را مشاهده کنید و از جدیدترین استخرهای نقدینگی مطلع شوید.',
+                    completed: false
+                },
+                {
+                    id: 2,
+                    title: 'عضویت در کانال تلگرام سیگنال کریپتو',
+                    category: 'social',
+                    categoryLabel: 'شبکه‌های اجتماعی',
+                    reward: 0.350,
+                    duration: 10,
+                    icon: 'send',
+                    url: 'https://t.me/CryptoSignals_VIP',
+                    desc: 'وارد کانال تلگرام شوید و دکمه عضویت (Join) را بزنید. ربات به صورت خودکار عضویت شما را تایید می‌کند.',
+                    completed: false
+                },
+                {
+                    id: 3,
+                    title: 'نظرسنجی کوتاه درباره شبکه‌های انتقال تتر',
+                    category: 'survey',
+                    categoryLabel: 'نظرسنجی سریع',
+                    reward: 0.500,
+                    duration: 12,
+                    icon: 'clipboard-check',
+                    url: 'https://survey.cryptotask.io/q1',
+                    desc: 'به سوال کوتاه زیر پاسخ دهید و پاداش ویژه نظرسنجی را بلافاصله دریافت کنید.',
+                    completed: false,
+                    isSurvey: true
+                },
+                {
+                    id: 4,
+                    title: 'مشاهده ویدیو معرفی کیف پول سخت‌افزاری',
+                    category: 'survey',
+                    categoryLabel: 'تماشای ویدیو',
+                    reward: 0.250,
+                    duration: 15,
+                    icon: 'play-circle',
+                    url: 'https://youtube.com/watch?v=wallet-sec',
+                    desc: 'تیزر تبلیغاتی نسل جدید کیف پول‌های سخت‌افزاری امن را به مدت ۱۵ ثانیه تماشا کنید.',
+                    completed: false
+                },
+                {
+                    id: 5,
+                    title: 'بازدید از پلتفرم استیکینگ اتریوم',
+                    category: 'ptc',
+                    categoryLabel: 'بازدید سایت (PTC)',
+                    reward: 0.120,
+                    duration: 6,
+                    icon: 'layers',
+                    url: 'https://eth-stake.finance',
+                    desc: 'مشاهده نرخ سود سالانه استیکینگ اتریوم در پلتفرم همکار.',
+                    completed: false
+                },
+                {
+                    id: 6,
+                    title: 'دنبال کردن صفحه توییتر (X) پروژه MetaChain',
+                    category: 'social',
+                    categoryLabel: 'شبکه‌های اجتماعی',
+                    reward: 0.300,
+                    duration: 9,
+                    icon: 'at-sign',
+                    url: 'https://x.com/MetaChain_Official',
+                    desc: 'صفحه رسمی پروژه MetaChain را دنبال کرده و پست پین شده را لایک کنید.',
+                    completed: false
+                }
+            ],
+            transactions: [
+                {
+                    id: 'TX-9041',
+                    type: 'برداشت وجه',
+                    detail: 'شبکه TRC20 (T9yD...uWwb)',
+                    amount: '-15.000 USDT',
+                    isPositive: false,
+                    date: '۱۴۰۵/۰۹/۰۵ - ۱۴:۲۰',
+                    status: 'تکمیل شده'
+                },
+                {
+                    id: 'TX-9038',
+                    type: 'پورسانت زیرمجموعه',
+                    detail: 'کاربر Ali_Crypto99',
+                    amount: '+1.450 USDT',
+                    isPositive: true,
+                    date: '۱۴۰۵/۰۹/۰۶ - ۰۹:۱۵',
+                    status: 'واریز آنی'
+                },
+                {
+                    id: 'TX-9035',
+                    type: 'انجام وظایف روزانه',
+                    detail: 'پاداش تکمیل ۵ تسک',
+                    amount: '+1.200 USDT',
+                    isPositive: true,
+                    date: '۱۴۰۵/۰۹/۰۷ - ۱۸:۴۰',
+                    status: 'واریز آنی'
+                }
+            ],
+            faucet: {
+                cooldownSeconds: 240, // ۴ دقیقه = ۲۴۰ ثانیه
+                baseReward: 0.025,
+                nextClaimTimestamp: 0,
+                totalEarned: 0.058,
+                history: [
+                    { id: 'FC-102', time: '۱۴۰۵/۰۹/۰۷ - ۱۶:۱۲', amount: '+0.029 USDT' },
+                    { id: 'FC-101', time: '۱۴۰۵/۰۹/۰۷ - ۱۵:۴۰', amount: '+0.029 USDT' }
+                ]
+            }
+        };
+
+        // --- مقداردهی اولیه هنگام بارگذاری صفحه ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initFaucetSystem();
+            updateDashboardUI();
+            updateRevenuePoolUI();
+            updateCampaignCostPreview();
+            renderTasks();
+            renderCampaigns();
+            renderTransactions();
+            renderFaucetHistory();
+            updateFee();
+        });
+
+        // --- به‌روزرسانی نمایش استخر درآمد و سود ادمین ---
+        function updateRevenuePoolUI() {
+            const { userPool, feeReserve, adminProfit, totalAdInflow, walletAddress } = appState.admin;
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('pool-user-display', `${userPool.toFixed(3)} USDT`);
+            setText('pool-fee-display', `${feeReserve.toFixed(3)} USDT`);
+            setText('pool-admin-display', `${adminProfit.toFixed(3)} USDT`);
+
+            setText('admin-profit-balance', adminProfit.toFixed(3));
+            setText('admin-total-inflow', `${totalAdInflow.toFixed(3)} USDT`);
+            setText('admin-user-pool', `${userPool.toFixed(3)} USDT`);
+            setText('admin-wallet-preview', `Wallet: ${walletAddress}`);
+
+            const minWithdrawInput = document.getElementById('withdraw-amount');
+            if (minWithdrawInput) {
+                minWithdrawInput.min = appState.admin.minWithdraw;
+                minWithdrawInput.placeholder = `حداقل برداشت: ${appState.admin.minWithdraw.toFixed(2)} USDT`;
+            }
+        }
+
+        // --- شبیه‌سازی کلیک روی بنرهای تبلیغاتی فواست (تامین مالی بدون هزینه ادمین) ---
+        function simulateAdImpression(networkName) {
+            const adRevenue = 0.040; // درآمد فرضی هر کلیک تبلیغاتی شبکه به سایت
+            applyRevenueSplit(adRevenue, `درآمد بنر تبلیغاتی (${networkName})`);
+            showToast(`کلیک تبلیغاتی ${networkName} ثبت شد و ${adRevenue.toFixed(3)} USDT بر اساس درصدها تقسیم گردید.`, 'success');
+        }
+
+        // --- اعمال فرمول تقسیم درآمد (استخر کاربران / کارمزد / سود ادمین) ---
+        function applyRevenueSplit(amount, sourceLabel = 'درآمد تبلیغات') {
+            const { user, fee, admin } = appState.admin.split;
+            const userShare = parseFloat((amount * (user / 100)).toFixed(4));
+            const feeShare = parseFloat((amount * (fee / 100)).toFixed(4));
+            const adminShare = parseFloat((amount * (admin / 100)).toFixed(4));
+
+            appState.admin.totalAdInflow = parseFloat((appState.admin.totalAdInflow + amount).toFixed(3));
+            appState.admin.userPool = parseFloat((appState.admin.userPool + userShare).toFixed(3));
+            appState.admin.feeReserve = parseFloat((appState.admin.feeReserve + feeShare).toFixed(3));
+            appState.admin.adminProfit = parseFloat((appState.admin.adminProfit + adminShare).toFixed(3));
+
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            appState.transactions.unshift({
+                id: `REV-${Math.floor(1000 + Math.random() * 9000)}`,
+                type: 'تقسیم درآمد تبلیغ',
+                detail: `${sourceLabel} (سود شما: +${adminShare.toFixed(3)})`,
+                amount: `+${amount.toFixed(3)} USDT`,
+                isPositive: true,
+                date: `امروز - ${timeStr}`,
+                status: 'تفکیک شد'
+            });
+
+            updateRevenuePoolUI();
+            renderTransactions();
+        }
+
+        // --- پیش‌نمایش هزینه کمپین و تقسیم خودکار ---
+        function updateCampaignCostPreview() {
+            const reward = parseFloat(document.getElementById('camp-reward')?.value) || 0;
+            const clicks = parseInt(document.getElementById('camp-clicks')?.value, 10) || 0;
+            const totalCost = parseFloat((reward * clicks).toFixed(3));
+
+            const { user, fee, admin } = appState.admin.split;
+            const userAmt = (totalCost * (user / 100)).toFixed(3);
+            const feeAmt = (totalCost * (fee / 100)).toFixed(3);
+            const adminAmt = (totalCost * (admin / 100)).toFixed(3);
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('camp-total-cost', `${totalCost.toFixed(3)} USDT`);
+            setText('camp-split-user-pct', user);
+            setText('camp-split-fee-pct', fee);
+            setText('camp-split-admin-pct', admin);
+            setText('camp-split-user-amt', `${userAmt} USDT`);
+            setText('camp-split-fee-amt', `${feeAmt} USDT`);
+            setText('camp-split-admin-amt', `${adminAmt} USDT`);
+        }
+
+        // --- ثبت کمپین جدید و شارژ آن ---
+        function handleCreateCampaign(e) {
+            e.preventDefault();
+            const title = document.getElementById('camp-title').value.trim();
+            const category = document.getElementById('camp-category').value;
+            const duration = parseInt(document.getElementById('camp-duration').value, 10) || 10;
+            const url = document.getElementById('camp-url').value.trim();
+            const reward = parseFloat(document.getElementById('camp-reward').value);
+            const clicks = parseInt(document.getElementById('camp-clicks').value, 10);
+            const fundingSource = document.getElementById('camp-funding-source').value;
+
+            const totalCost = parseFloat((reward * clicks).toFixed(3));
+            if (totalCost <= 0 || isNaN(totalCost)) {
+                showToast('مبلغ کل کمپین معتبر نیست.', 'error');
+                return;
+            }
+
+            if (fundingSource === 'user_balance') {
+                if (appState.balance < totalCost) {
+                    showToast('موجودی حساب داخلی برای شارژ این کمپین کافی نیست.', 'error');
+                    return;
+                }
+                appState.balance = parseFloat((appState.balance - totalCost).toFixed(3));
+            }
+
+            // تقسیم خودکار بودجه کمپین بین استخر کاربران، ذخیره کارمزد و سود ادمین
+            applyRevenueSplit(totalCost, `کمپین: ${title.substring(0, 18)}`);
+
+            const newId = Date.now();
+            const categoryMap = {
+                ptc: { label: 'بازدید سایت (PTC)', icon: 'globe' },
+                social: { label: 'شبکه‌های اجتماعی', icon: 'send' },
+                survey: { label: 'نظرسنجی و ویدیو', icon: 'play-circle' }
+            };
+            const catInfo = categoryMap[category] || categoryMap.ptc;
+
+            // اضافه کردن به لیست کمپین‌ها
+            appState.campaigns.unshift({
+                id: `CMP-${Math.floor(100 + Math.random() * 900)}`,
+                taskId: newId,
+                title,
+                rewardPerClick: reward,
+                totalClicks: clicks,
+                remainingClicks: clicks,
+                remainingBudget: totalCost,
+                active: true
+            });
+
+            // اضافه کردن فوری به لیست وظایف زنده کاربران
+            appState.tasks.unshift({
+                id: newId,
+                title,
+                category,
+                categoryLabel: catInfo.label,
+                reward,
+                duration,
+                icon: catInfo.icon,
+                url,
+                desc: `کمپین تبلیغاتی فعال با بودجه تضمین‌شده (${clicks} کلیک). پس از پایان شمارش معکوس پاداش واریز می‌شود.`,
+                completed: false,
+                campaignLinked: true
+            });
+
+            document.getElementById('campaign-form').reset();
+            updateCampaignCostPreview();
+            updateDashboardUI();
+            renderTasks();
+            renderCampaigns();
+            showToast(`کمپین «${title}» شارژ و در لیست وظایف منتشر شد!`, 'success');
+        }
+
+        // --- رندر کردن لیست کمپین‌ها ---
+        function renderCampaigns() {
+            const list = document.getElementById('campaigns-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            appState.campaigns.forEach(camp => {
+                const percent = camp.totalClicks > 0 ? Math.round((camp.remainingClicks / camp.totalClicks) * 100) : 0;
+                const card = document.createElement('div');
+                card.className = 'bg-crypto-dark/90 border border-crypto-border rounded-xl p-4 space-y-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-white truncate">${camp.title}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-md font-bold ${camp.active && camp.remainingClicks > 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-gray-700 text-gray-400'}">
+                            ${camp.active && camp.remainingClicks > 0 ? 'فعال' : 'تکمیل شده'}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400 font-mono">
+                        <span>باقی‌مانده: ${camp.remainingClicks} / ${camp.totalClicks} کلیک</span>
+                        <span class="text-crypto-primary">بودجه: ${camp.remainingBudget.toFixed(3)} USDT</span>
+                    </div>
+                    <div class="w-full bg-crypto-card rounded-full h-1.5 overflow-hidden">
+                        <div class="crypto-gradient-bg h-full rounded-full transition-all" style="width: ${percent}%"></div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        // --- اعتبارسنجی مجموع درصدهای تقسیم درآمد (۱۰۰٪) ---
+        function validateSplitPercentages(changedField) {
+            const userEl = document.getElementById('split-user-pct');
+            const feeEl = document.getElementById('split-fee-pct');
+            const adminEl = document.getElementById('split-admin-pct');
+            const badge = document.getElementById('split-sum-badge');
+
+            let u = parseInt(userEl.value, 10) || 0;
+            let f = parseInt(feeEl.value, 10) || 0;
+            let a = parseInt(adminEl.value, 10) || 0;
+
+            const sum = u + f + a;
+            if (sum === 100) {
+                badge.textContent = 'مجموع: 100% (متعادل)';
+                badge.className = 'font-mono font-bold text-emerald-400';
+            } else {
+                badge.textContent = `مجموع فعلی: ${sum}% (نیاز به 100%)`;
+                badge.className = 'font-mono font-bold text-rose-400';
+            }
+        }
+
+        // --- ذخیره تنظیمات ادمین ---
+        function saveAdminSettings() {
+            const u = parseInt(document.getElementById('split-user-pct').value, 10) || 0;
+            const f = parseInt(document.getElementById('split-fee-pct').value, 10) || 0;
+            const a = parseInt(document.getElementById('split-admin-pct').value, 10) || 0;
+
+            if (u + f + a !== 100) {
+                showToast('مجموع درصدهای تقسیم درآمد باید دقیقاً ۱۰۰٪ باشد.', 'error');
+                return;
+            }
+
+            const wallet = document.getElementById('admin-wallet-input').value.trim();
+            if (wallet.length < 10) {
+                showToast('آدرس کیف پول ادمین معتبر نیست.', 'error');
+                return;
+            }
+
+            appState.admin.walletAddress = wallet;
+            appState.admin.gateway = document.getElementById('admin-gateway-select').value;
+            appState.admin.minWithdraw = parseFloat(document.getElementById('admin-min-withdraw').value) || 2.0;
+            appState.admin.split = { user: u, fee: f, admin: a };
+
+            updateRevenuePoolUI();
+            updateCampaignCostPreview();
+            showToast('تنظیمات کیف پول ادمین و درصد تقسیم درآمد ذخیره شد.', 'success');
+        }
+
+        // --- برداشت سود خالص ادمین به کیف پول ---
+        function withdrawAdminProfit() {
+            const profit = appState.admin.adminProfit;
+            if (profit <= 0) {
+                showToast('سود قابل برداشتی برای مدیر ثبت نشده است.', 'error');
+                return;
+            }
+
+            appState.admin.adminProfit = 0;
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            const shortAddr = `${appState.admin.walletAddress.substring(0, 5)}...${appState.admin.walletAddress.slice(-4)}`;
+
+            appState.transactions.unshift({
+                id: `ADM-${Math.floor(1000 + Math.random() * 9000)}`,
+                type: 'تسویه سود ادمین',
+                detail: `کیف پول ${shortAddr} (${appState.admin.gateway})`,
+                amount: `-${profit.toFixed(3)} USDT`,
+                isPositive: false,
+                date: `امروز - ${timeStr}`,
+                status: 'ارسال شد'
+            });
+
+            updateRevenuePoolUI();
+            renderTransactions();
+            showToast(`مبلغ ${profit.toFixed(3)} USDT سود خالص به کیف پول ادمین منتقل شد!`, 'success');
+        }
+
+        // --- کپی کردن کد بک‌اند Node.js ---
+        function copyBackendCode() {
+            const codeText = document.getElementById('backend-code-block').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            showToast('کد کامل بک‌اند Node.js در حافظه کپی شد!', 'success');
+        }
+
+        // --- سیستم فواست ۴ دقیقه‌ای (Faucet Logic & LocalStorage) ---
+        function initFaucetSystem() {
+            // بازیابی زمان بعدی مجاز از localStorage
+            const savedNextTime = localStorage.getItem('cryptotask_faucet_next_claim');
+            const savedHistory = localStorage.getItem('cryptotask_faucet_history');
+            const savedTotal = localStorage.getItem('cryptotask_faucet_total');
+
+            if (savedNextTime) {
+                appState.faucet.nextClaimTimestamp = parseInt(savedNextTime, 10);
+            }
+            if (savedHistory) {
+                try {
+                    appState.faucet.history = JSON.parse(savedHistory);
+                } catch (e) {}
+            }
+            if (savedTotal) {
+                appState.faucet.totalEarned = parseFloat(savedTotal) || 0;
+            }
+
+            // نمایش پاداش نهایی با بونوس سطح کاربری
+            const finalReward = (appState.faucet.baseReward * appState.bonusMultiplier).toFixed(3);
+            const rewardEl = document.getElementById('faucet-final-reward');
+            if (rewardEl) rewardEl.textContent = `+${finalReward} USDT`;
+
+            // اجرای حلقه بررسی تایمر هر ثانیه
+            updateFaucetTimerUI();
+            setInterval(updateFaucetTimerUI, 1000);
+        }
+
+        function updateFaucetTimerUI() {
+            const now = Date.now();
+            const remainingMs = appState.faucet.nextClaimTimestamp - now;
+            const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
+
+            const timerDisplay = document.getElementById('faucet-timer-display');
+            const circleProgress = document.getElementById('faucet-circle-progress');
+            const claimBtn = document.getElementById('faucet-claim-btn');
+            const navBadge = document.getElementById('nav-faucet-badge');
+            const statusPill = document.getElementById('faucet-status-pill');
+            const mobDot = document.getElementById('mob-faucet-dot');
+            const mobText = document.getElementById('mob-nav-faucet-text');
+
+            const circumference = 326.72; // 2 * Math.PI * 52
+
+            if (remainingSec > 0) {
+                // محاسبه دقیقه و ثانیه
+                const mins = Math.floor(remainingSec / 60).toString().padStart(2, '0');
+                const secs = (remainingSec % 60).toString().padStart(2, '0');
+                const formattedTime = `${mins}:${secs}`;
+
+                if (timerDisplay) timerDisplay.textContent = formattedTime;
+                if (navBadge) {
+                    navBadge.textContent = formattedTime;
+                    navBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-crypto-card text-gray-300 border border-crypto-border';
+                }
+                if (mobText) mobText.textContent = formattedTime;
+                if (mobDot) mobDot.classList.add('hidden');
+
+                // انیمیشن دایره پیشرفت
+                if (circleProgress) {
+                    const elapsed = appState.faucet.cooldownSeconds - remainingSec;
+                    const progressRatio = elapsed / appState.faucet.cooldownSeconds;
+                    const offset = circumference - (progressRatio * circumference);
+                    circleProgress.style.strokeDashoffset = offset;
+                    circleProgress.setAttribute('stroke', '#3A86FF');
+                }
+
+                // غیرفعال کردن دکمه دریافت
+                if (claimBtn && !claimBtn.disabled) {
+                    claimBtn.disabled = true;
+                    claimBtn.className = 'w-full py-4 rounded-xl bg-gray-800 border border-crypto-border text-gray-400 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
+                    claimBtn.innerHTML = `<i data-lucide="hourglass" class="w-4 h-4 animate-pulse"></i><span>تا شارژ مجدد صبر کنید (${formattedTime})</span>`;
+                    lucide.createIcons();
+                } else if (claimBtn && claimBtn.disabled) {
+                    const span = claimBtn.querySelector('span');
+                    if (span) span.textContent = `تا شارژ مجدد صبر کنید (${formattedTime})`;
+                }
+
+                if (statusPill) {
+                    statusPill.className = 'px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold flex items-center gap-1.5';
+                    statusPill.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> در حال شارژ مجدد`;
+                }
+
+            } else {
+                // زمان به پایان رسیده و پاداش آماده دریافت است
+                if (timerDisplay) timerDisplay.textContent = '00:00';
+                if (circleProgress) {
+                    circleProgress.style.strokeDashoffset = 0;
+                    circleProgress.setAttribute('stroke', '#00F5D4');
+                }
+                if (navBadge) {
+                    navBadge.textContent = 'آماده';
+                    navBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-bold animate-pulse';
+                }
+                if (mobText) mobText.textContent = 'رایگان';
+                if (mobDot) mobDot.classList.remove('hidden');
+
+                if (claimBtn && claimBtn.disabled) {
+                    claimBtn.disabled = false;
+                    claimBtn.className = 'w-full py-4 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-base shadow-lg shadow-crypto-primary/25 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer';
+                    claimBtn.innerHTML = `<i data-lucide="sparkles" class="w-5 h-5"></i><span>دریافت پاداش رایگان USDT</span>`;
+                    lucide.createIcons();
+                }
+
+                if (statusPill) {
+                    statusPill.className = 'px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center gap-1.5';
+                    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> آماده دریافت پاداش`;
+                }
+            }
+        }
+
+        function claimFaucetReward() {
+            const now = Date.now();
+            if (now < appState.faucet.nextClaimTimestamp) {
+                showToast('هنوز زمان دریافت بعدی فرا نرسیده است!', 'error');
+                return;
+            }
+
+            // محاسبه پاداش نهایی با احتساب ضریب سطح کاربری
+            const earned = parseFloat((appState.faucet.baseReward * appState.bonusMultiplier).toFixed(3));
+
+            // افزایش موجودی و آمار
+            appState.balance = parseFloat((appState.balance + earned).toFixed(3));
+            appState.faucet.totalEarned = parseFloat((appState.faucet.totalEarned + earned).toFixed(3));
+
+            // تنظیم تایمر برای ۴ دقیقه (240 ثانیه) آینده و ذخیره در localStorage
+            appState.faucet.nextClaimTimestamp = now + (appState.faucet.cooldownSeconds * 1000);
+            localStorage.setItem('cryptotask_faucet_next_claim', appState.faucet.nextClaimTimestamp.toString());
+
+            // ثبت در تاریخچه فواست و تاریخچه کل تراکنش‌ها
+            const dateObj = new Date();
+            const timeStr = `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}:${dateObj.getSeconds().toString().padStart(2, '0')}`;
+
+            appState.faucet.history.unshift({
+                id: `FC-${Math.floor(100 + Math.random() * 900)}`,
+                time: `امروز - ${timeStr}`,
+                amount: `+${earned.toFixed(3)} USDT`
+            });
+
+            // نگهداری حداکثر ۱۵ آیتم آخر در تاریخچه فواست
+            if (appState.faucet.history.length > 15) {
+                appState.faucet.history.pop();
+            }
+
+            localStorage.setItem('cryptotask_faucet_history', JSON.stringify(appState.faucet.history));
+            localStorage.setItem('cryptotask_faucet_total', appState.faucet.totalEarned.toString());
+
+            appState.transactions.unshift({
+                id: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+                type: 'دریافت رایگان (Faucet)',
+                detail: 'پاداش زمانی ۴ دقیقه‌ای',
+                amount: `+${earned.toFixed(3)} USDT`,
+                isPositive: true,
+                date: `امروز - ${timeStr.slice(0, 5)}`,
+                status: 'واریز آنی'
+            });
+
+            // به‌روزرسانی رابط کاربری
+            updateDashboardUI();
+            renderTransactions();
+            renderFaucetHistory();
+            updateFaucetTimerUI();
+
+            showToast(`عالی! مبلغ ${earned.toFixed(3)} USDT از فواست ۴ دقیقه‌ای دریافت کردید.`, 'success');
+        }
+
+        function renderFaucetHistory() {
+            const list = document.getElementById('faucet-history-list');
+            const totalBadge = document.getElementById('faucet-total-claims-badge');
+            const totalEarnedEl = document.getElementById('faucet-total-earned');
+
+            if (totalBadge) totalBadge.textContent = `${appState.faucet.history.length} دریافت`;
+            if (totalEarnedEl) totalEarnedEl.textContent = `${appState.faucet.totalEarned.toFixed(3)} USDT`;
+
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (appState.faucet.history.length === 0) {
+                list.innerHTML = `<p class="text-xs text-gray-500 text-center py-6">هنوز پاداشی از این بخش دریافت نکرده‌اید.</p>`;
+                return;
+            }
+
+            appState.faucet.history.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-crypto-dark/80 border border-crypto-border/60 p-3 rounded-xl text-xs hover:border-crypto-primary/30 transition-colors';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-lg bg-crypto-primary/10 text-crypto-primary flex items-center justify-center">
+                            <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <div>
+                            <span class="text-gray-200 font-medium block">پاداش فواست</span>
+                            <span class="text-[10px] text-gray-500">${item.time}</span>
+                        </div>
+                    </div>
+                    <span class="font-mono font-bold text-crypto-primary" dir="ltr">${item.amount}</span>
+                `;
+                list.appendChild(row);
+            });
+
+            lucide.createIcons();
+        }
+
+        // --- جابه‌جایی بین تب‌ها ---
+        function switchTab(tabName) {
+            // مخفی کردن تمام تب‌ها
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            // نمایش تب انتخاب شده
+            const selectedTab = document.getElementById(`tab-${tabName}`);
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+                selectedTab.classList.add('block');
+            }
+
+            // به‌روزرسانی استایل دکمه‌های ناوبری دسکتاپ
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-crypto-card', 'text-crypto-primary', 'shadow-sm');
+                btn.classList.add('text-gray-400');
+            });
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-crypto-card', 'text-crypto-primary', 'shadow-sm');
+                activeNav.classList.remove('text-gray-400');
+            }
+
+            // به‌روزرسانی استایل دکمه‌های ناوبری موبایل
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-crypto-primary');
+                btn.classList.add('text-gray-400');
+            });
+            const activeMobNav = document.getElementById(`mob-nav-${tabName}`);
+            if (activeMobNav) {
+                activeMobNav.classList.add('text-crypto-primary');
+                activeMobNav.classList.remove('text-gray-400');
+            }
+        }
+
+        // --- به‌روزرسانی اعداد داشبورد و هدر ---
+        function updateDashboardUI() {
+            const formattedBalance = appState.balance.toFixed(3);
+            document.getElementById('header-balance').textContent = formattedBalance;
+            document.getElementById('stat-balance').textContent = formattedBalance;
+            
+            // محاسبه معادل توکن داخلی (هر 1 تتر = 1000 CTK)
+            const tokens = Math.floor(appState.balance * 1000).toLocaleString('en-US');
+            document.getElementById('stat-tokens').textContent = `${tokens} CTK`;
+
+            // تعداد وظایف انجام شده و نوار پیشرفت
+            document.getElementById('stat-completed').textContent = appState.completedTasksCount;
+            const progressPercent = Math.min(100, Math.round((appState.completedTasksCount / appState.dailyGoal) * 100));
+            document.getElementById('daily-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('daily-goal-text').textContent = `${appState.completedTasksCount} / ${appState.dailyGoal} تسک`;
+        }
+
+        // --- فیلتر کردن وظایف ---
+        function filterTasks(category) {
+            appState.currentFilter = category;
+            
+            // تغییر ظاهر دکمه‌های فیلتر
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-crypto-primary', 'text-crypto-dark', 'font-bold');
+                btn.classList.add('bg-crypto-card', 'text-gray-300', 'border', 'border-crypto-border');
+            });
+            event.target.classList.remove('bg-crypto-card', 'text-gray-300', 'border', 'border-crypto-border');
+            event.target.classList.add('bg-crypto-primary', 'text-crypto-dark', 'font-bold');
+
+            renderTasks();
+        }
+
+        // --- رندر کردن کارت‌های وظایف ---
+        function renderTasks() {
+            const grid = document.getElementById('tasks-grid');
+            grid.innerHTML = '';
+
+            const filtered = appState.currentFilter === 'all' 
+                ? appState.tasks 
+                : appState.tasks.filter(t => t.category === appState.currentFilter);
+
+            filtered.forEach(task => {
+                // محاسبه پاداش نهایی با احتساب ضریب سطح کاربری
+                const finalReward = (task.reward * appState.bonusMultiplier).toFixed(3);
+
+                const card = document.createElement('div');
+                card.className = `glass-panel rounded-2xl p-5 border transition-all flex flex-col justify-between ${
+                    task.completed 
+                    ? 'border-emerald-500/30 opacity-65' 
+                    : 'border-crypto-border hover:border-crypto-primary/50 hover:-translate-y-1'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-crypto-dark text-gray-300 border border-crypto-border flex items-center gap-1.5">
+                                <i data-lucide="${task.icon}" class="w-3.5 h-3.5 text-crypto-primary"></i>
+                                ${task.categoryLabel}
+                            </span>
+                            <span class="text-xs font-mono text-gray-400 flex items-center gap-1 bg-crypto-dark/60 px-2 py-1 rounded-lg">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-crypto-accent"></i>
+                                ${task.duration} ثانیه
+                            </span>
+                        </div>
+                        
+                        <h3 class="font-bold text-base text-white mb-2 leading-snug">${task.title}</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5 line-clamp-2">${task.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-crypto-border/60 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-gray-400 block">پاداش (با +15% بونوس):</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-lg font-black text-crypto-primary font-mono">+${finalReward}</span>
+                                <span class="text-xs font-bold text-crypto-usdt">USDT</span>
+                            </div>
+                        </div>
+
+                        ${task.completed 
+                            ? `<button disabled class="px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center gap-1.5 cursor-default">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                انجام شد
+                               </button>`
+                            : `<button onclick="startTask(${task.id})" class="px-4 py-2.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-xs hover:opacity-90 active:scale-95 transition-all flex items-center gap-1.5 shadow-md shadow-crypto-primary/15">
+                                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                                شروع وظیفه
+                               </button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // --- شروع انجام وظیفه و باز کردن مودال تایمر ---
+        function startTask(taskId) {
+            const task = appState.tasks.find(t => t.id === taskId);
+            if (!task || task.completed) return;
+
+            appState.activeTask = task;
+
+            // تنظیم اطلاعات مودال
+            document.getElementById('modal-task-title').textContent = task.title;
+            document.getElementById('modal-task-desc').textContent = task.desc;
+            document.getElementById('modal-target-url').textContent = task.url;
+
+            // نمایش یا مخفی‌سازی بخش نظرسنجی
+            const surveyContainer = document.getElementById('survey-options-container');
+            if (task.isSurvey) {
+                surveyContainer.classList.remove('hidden');
+                // ریست کردن انتخاب‌های قبلی
+                document.querySelectorAll('input[name="survey_q"]').forEach(r => r.checked = false);
+            } else {
+                surveyContainer.classList.add('hidden');
+            }
+
+            // بازنشانی دکمه دریافت پاداش
+            const claimBtn = document.getElementById('claim-reward-btn');
+            claimBtn.disabled = true;
+            claimBtn.className = 'w-full py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-gray-700 text-gray-400 cursor-not-allowed';
+            claimBtn.innerHTML = `<i data-lucide="clock" class="w-4 h-4 animate-spin"></i><span>لطفاً تا پایان شمارش صبر کنید...</span>`;
+
+            // نمایش مودال
+            const modal = document.getElementById('task-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            // شروع شمارش معکوس
+            let timeLeft = task.duration;
+            const totalTime = task.duration;
+            const timerText = document.getElementById('timer-seconds-text');
+            const progressBar = document.getElementById('timer-progress-bar');
+
+            timerText.textContent = `${timeLeft} ثانیه`;
+            progressBar.style.width = '0%';
+
+            // پاک کردن تایمر قبلی اگر وجود داشت
+            if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+            // اجرای فوری انیمیشن نوار پیشرفت
+            setTimeout(() => {
+                progressBar.style.width = `${((totalTime - timeLeft + 1) / totalTime) * 100}%`;
+            }, 50);
+
+            appState.timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    timerText.textContent = `${timeLeft} ثانیه`;
+                    const percent = ((totalTime - timeLeft + 1) / totalTime) * 100;
+                    progressBar.style.width = `${Math.min(100, percent)}%`;
+                } else {
+                    clearInterval(appState.timerInterval);
+                    timerText.textContent = 'تایید شد! آماده دریافت پاداش';
+                    progressBar.style.width = '100%';
+                    enableClaimButton();
+                }
+            }, 1000);
+        }
+
+        // --- فعال‌سازی دکمه دریافت پاداش پس از پایان تایمر ---
+        function enableClaimButton() {
+            const claimBtn = document.getElementById('claim-reward-btn');
+            claimBtn.disabled = false;
+            claimBtn.className = 'w-full py-3.5 rounded-xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 crypto-gradient-bg text-crypto-dark shadow-lg shadow-crypto-primary/25 hover:opacity-95 cursor-pointer animate-bounce';
+            claimBtn.innerHTML = `<i data-lucide="gift" class="w-5 h-5"></i><span>تایید و دریافت پاداش</span>`;
+            lucide.createIcons();
+        }
+
+        // --- دریافت پاداش و بستن مودال ---
+        function claimTaskReward() {
+            const task = appState.activeTask;
+            if (!task) return;
+
+            // بررسی پاسخ نظرسنجی در صورت وجود
+            if (task.isSurvey) {
+                const selected = document.querySelector('input[name="survey_q"]:checked');
+                if (!selected) {
+                    showToast('لطفاً ابتدا به سوال نظرسنجی پاسخ دهید.', 'error');
+                    return;
+                }
+                if (selected.value !== 'correct') {
+                    showToast('پاسخ انتخابی اشتباه است! گزینه صحیح را انتخاب کنید.', 'error');
+                    return;
+                }
+            }
+
+            // محاسبه پاداش با بونوس
+            const earnedAmount = parseFloat((task.reward * appState.bonusMultiplier).toFixed(3));
+            
+            // کسر از بودجه کمپین مرتبط در صورت وجود
+            const linkedCamp = appState.campaigns.find(c => c.taskId === task.id);
+            if (linkedCamp && linkedCamp.remainingClicks > 0) {
+                linkedCamp.remainingClicks -= 1;
+                linkedCamp.remainingBudget = Math.max(0, parseFloat((linkedCamp.remainingBudget - task.reward).toFixed(3)));
+                if (linkedCamp.remainingClicks === 0) {
+                    linkedCamp.active = false;
+                }
+            }
+
+            // به‌روزرسانی وضعیت
+            task.completed = true;
+            appState.balance = parseFloat((appState.balance + earnedAmount).toFixed(3));
+            appState.completedTasksCount += 1;
+
+            // ثبت در تاریخچه تراکنش‌ها
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            appState.transactions.unshift({
+                id: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+                type: 'پاداش انجام وظیفه',
+                detail: task.title.substring(0, 24) + '...',
+                amount: `+${earnedAmount.toFixed(3)} USDT`,
+                isPositive: true,
+                date: `امروز - ${timeStr}`,
+                status: 'واریز آنی'
+            });
+
+            closeTaskModal();
+            updateDashboardUI();
+            renderTasks();
+            renderCampaigns();
+            renderTransactions();
+
+            showToast(`تبریک! مبلغ ${earnedAmount.toFixed(3)} USDT به کیف پول شما اضافه شد.`, 'success');
+        }
+
+        // --- بستن مودال انجام وظیفه ---
+        function closeTaskModal() {
+            if (appState.timerInterval) {
+                clearInterval(appState.timerInterval);
+            }
+            const modal = document.getElementById('task-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            appState.activeTask = null;
+        }
+
+        // --- بخش کیف پول و محاسبه کارمزد ---
+        function getSelectedFee() {
+            const network = document.querySelector('input[name="network"]:checked').value;
+            return network === 'TRC20' ? 0.50 : 0.20;
+        }
+
+        function updateFee() {
+            const fee = getSelectedFee();
+            document.getElementById('network-fee-display').textContent = `${fee.toFixed(2)} USDT`;
+            calculateNetReceive();
+        }
+
+        function calculateNetReceive() {
+            const amountInput = parseFloat(document.getElementById('withdraw-amount').value) || 0;
+            const fee = getSelectedFee();
+            const net = Math.max(0, amountInput - fee);
+            document.getElementById('net-receive-display').textContent = `${net.toFixed(3)} USDT`;
+        }
+
+        function setMaxWithdraw() {
+            document.getElementById('withdraw-amount').value = appState.balance.toFixed(3);
+            calculateNetReceive();
+        }
+
+        // --- ثبت درخواست برداشت ---
+        function handleWithdraw(e) {
+            e.preventDefault();
+            const address = document.getElementById('wallet-address').value.trim();
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+            const network = document.querySelector('input[name="network"]:checked').value;
+            const fee = getSelectedFee();
+
+            if (address.length < 15) {
+                showToast('آدرس کیف پول وارد شده معتبر نیست.', 'error');
+                return;
+            }
+            if (isNaN(amount) || amount < appState.admin.minWithdraw) {
+                showToast(`حداقل مبلغ برداشت ${appState.admin.minWithdraw.toFixed(2)} USDT می‌باشد.`, 'error');
+                return;
+            }
+            if (amount > appState.balance) {
+                showToast('موجودی حساب شما برای این برداشت کافی نیست.', 'error');
+                return;
+            }
+
+            // کسر از موجودی
+            appState.balance = parseFloat((appState.balance - amount).toFixed(3));
+            const netAmount = (amount - fee).toFixed(3);
+            const shortAddr = `${address.substring(0, 4)}...${address.substring(address.length - 4)}`;
+
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            appState.transactions.unshift({
+                id: `WD-${Math.floor(1000 + Math.random() * 9000)}`,
+                type: 'برداشت وجه',
+                detail: `شبکه ${network} (${shortAddr})`,
+                amount: `-${amount.toFixed(3)} USDT`,
+                isPositive: false,
+                date: `امروز - ${timeStr}`,
+                status: 'در حال پردازش'
+            });
+
+            // ریست کردن فرم
+            document.getElementById('withdraw-form').reset();
+            updateFee();
+            updateDashboardUI();
+            renderTransactions();
+
+            showToast(`درخواست برداشت ${netAmount} USDT در شبکه ${network} با موفقیت ثبت شد.`, 'success');
+        }
+
+        // --- رندر کردن جدول تراکنش‌ها ---
+        function renderTransactions() {
+            const tbody = document.getElementById('transactions-list');
+            tbody.innerHTML = '';
+
+            appState.transactions.forEach(tx => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-crypto-cardHover/50 transition-colors';
+                
+                const statusBadge = tx.status === 'تکمیل شده' || tx.status === 'واریز آنی'
+                    ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-400">${tx.status}</span>`
+                    : `<span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-400">${tx.status}</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-3.5 font-medium text-white text-xs sm:text-sm">${tx.type}</td>
+                    <td class="py-3.5 text-gray-400 text-xs font-mono">${tx.detail}</td>
+                    <td class="py-3.5 font-mono font-bold text-xs sm:text-sm ${tx.isPositive ? 'text-crypto-primary' : 'text-rose-400'}" dir="ltr">${tx.amount}</td>
+                    <td class="py-3.5 text-gray-400 text-xs">${tx.date}</td>
+                    <td class="py-3.5">${statusBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- کپی کردن لینک زیرمجموعه‌گیری ---
+        function copyReferralLink() {
+            const copyInput = document.getElementById('referral-link-input');
+            copyInput.select();
+            copyInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('لینک دعوت اختصاصی شما در حافظه کپی شد!', 'success');
+        }
+
+        // --- سیستم نمایش اعلان‌های مدرن (Toast) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isSuccess = type === 'success';
+            const borderColor = isSuccess ? 'border-crypto-primary' : 'border-rose-500';
+            const iconColor = isSuccess ? 'text-crypto-primary' : 'text-rose-500';
+            const iconName = isSuccess ? 'check-circle-2' : 'alert-circle';
+
+            toast.className = `pointer-events-auto glass-panel border-r-4 ${borderColor} rounded-xl p-4 shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
+                <p class="text-xs sm:text-sm font-medium text-white leading-snug">${message}</p>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // انیمیشن ورود
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // حذف خودکار پس از ۴ ثانیه
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
