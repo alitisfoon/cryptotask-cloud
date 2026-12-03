@@ -571,7 +571,12 @@
                             </h2>
                             <p class="text-[11px] text-gray-400 mt-0.5">دریافت درصد سود از درآمد تبلیغات بدون هزینه شخصی</p>
                         </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 font-bold">Admin</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="lockAdminSession()" class="text-[10px] px-2.5 py-1 rounded-lg bg-crypto-dark hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 border border-crypto-border transition-colors" title="قفل کردن بخش مدیریت">
+                                قفل مدیریت
+                            </button>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 font-bold">Admin</span>
+                        </div>
                     </div>
 
                     <!-- باکس سود قابل برداشت ادمین -->
@@ -628,21 +633,21 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
                             <label class="block text-xs text-gray-400 mb-1">سهم استخر کاربران (٪)</label>
-                            <input type="number" id="split-user-pct" min="10" max="90" value="65" oninput="validateSplitPercentages('user')"
+                            <input type="number" id="split-user-pct" min="0" max="100" value="65" oninput="validateSplitPercentages('user')"
                                 class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-crypto-usdt focus:outline-none focus:border-crypto-primary">
                             <span class="text-[10px] text-gray-500 mt-1 block">پرداخت تسک‌ها و فواست</span>
                         </div>
 
                         <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
                             <label class="block text-xs text-gray-400 mb-1">ذخیره کارمزد شبکه (٪)</label>
-                            <input type="number" id="split-fee-pct" min="0" max="30" value="5" oninput="validateSplitPercentages('fee')"
+                            <input type="number" id="split-fee-pct" min="0" max="100" value="5" oninput="validateSplitPercentages('fee')"
                                 class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-amber-400 focus:outline-none focus:border-crypto-primary">
                             <span class="text-[10px] text-gray-500 mt-1 block">کارمزد درگاه و انتقال</span>
                         </div>
 
                         <div class="bg-crypto-dark p-4 rounded-xl border border-crypto-border">
                             <label class="block text-xs text-gray-400 mb-1">سود خالص شما (٪)</label>
-                            <input type="number" id="split-admin-pct" min="0" max="80" value="30" oninput="validateSplitPercentages('admin')"
+                            <input type="number" id="split-admin-pct" min="0" max="100" value="30" oninput="validateSplitPercentages('admin')"
                                 class="w-full bg-crypto-card border border-crypto-border rounded-lg px-3 py-2 text-base font-bold font-mono text-crypto-primary focus:outline-none focus:border-crypto-primary">
                             <span class="text-[10px] text-gray-500 mt-1 block">درآمد خالص صاحب سایت</span>
                         </div>
@@ -728,12 +733,16 @@
 
                         <!-- آدرس کیف پول -->
                         <div>
-                            <label for="wallet-address" class="block text-xs font-medium text-gray-300 mb-1.5">آدرس کیف پول مقصد (USDT)</label>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="wallet-address" class="text-xs font-medium text-gray-300">آدرس کیف پول مقصد (USDT)</label>
+                                <button type="button" onclick="saveUserWalletAddress()" class="text-xs text-crypto-primary hover:underline font-medium">ذخیره آدرس</button>
+                            </div>
                             <div class="relative">
                                 <input type="text" id="wallet-address" required placeholder="مثال: T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb" 
+                                    oninput="persistUserWalletDraft()"
                                     class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-gray-600 focus:outline-none focus:border-crypto-primary transition-colors text-left" dir="ltr">
                             </div>
-                            <p class="text-[11px] text-gray-500 mt-1">لطفاً از صحت آدرس و تطابق آن با شبکه انتخابی مطمئن شوید.</p>
+                            <p class="text-[11px] text-gray-500 mt-1">آدرس کیف پول به‌صورت خودکار در مرورگر ذخیره می‌شود و با رفرش از بین نمی‌رود.</p>
                         </div>
 
                         <!-- مبلغ برداشت -->
@@ -1045,6 +1054,32 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
         </button>
     </nav>
 
+    <!-- مودال ورود به بخش مدیریت (رمز عبور ساده سمت کلاینت) -->
+    <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-crypto-card border border-crypto-border rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="p-4 bg-crypto-dark border-b border-crypto-border flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-purple-400"></i>
+                    <h3 class="font-bold text-sm text-white">ورود به بخش مدیریت</h3>
+                </div>
+                <button onclick="closeAdminAuthModal()" class="text-gray-400 hover:text-white p-1 rounded-lg bg-crypto-card">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyAdminPassword(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="admin-pass-input" class="block text-xs text-gray-300 mb-1.5">رمز عبور مدیریت را وارد کنید:</label>
+                    <input type="password" id="admin-pass-input" required placeholder="رمز مدیریت"
+                        class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crypto-primary">
+                    <p class="text-[10px] text-gray-500 mt-1.5">رمز پیش‌فرض: <span class="font-mono text-gray-300">admin123</span> (در کد قابل تغییر است؛ برای امنیت واقعی به بک‌اند نیاز است).</p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl crypto-purple-bg text-white font-bold text-xs hover:opacity-95 transition-all">
+                    تایید و باز کردن مدیریت
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- مودال انجام وظیفه (شبیه‌ساز بازدید / تایمر شمارش معکوس / نظرسنجی) -->
     <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-crypto-card border border-crypto-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all">
@@ -1115,6 +1150,17 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
     </div>
 
     <script>
+        // --- رمز ساده بخش مدیریت و کلیدهای ذخیره‌سازی محلی ---
+        const ADMIN_PASSCODE = 'admin123';
+        const STORAGE_KEYS = {
+            adminWallet: 'cryptotask_admin_wallet_v1',
+            adminGateway: 'cryptotask_admin_gateway_v1',
+            adminMinWithdraw: 'cryptotask_admin_min_withdraw_v1',
+            adminSplit: 'cryptotask_admin_split_v1',
+            userWallet: 'cryptotask_user_wallet_v1'
+        };
+        let isAdminUnlocked = false;
+
         // --- داده‌های اولیه و وضعیت برنامه (State) ---
         let appState = {
             balance: 12.450,
@@ -1274,12 +1320,121 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
             }
         };
 
+        // --- بازیابی تنظیمات ذخیره‌شده کیف پول و مدیریت از localStorage ---
+        function loadSavedWalletsAndAdmin() {
+            const savedAdminWallet = localStorage.getItem(STORAGE_KEYS.adminWallet);
+            if (savedAdminWallet) {
+                appState.admin.walletAddress = savedAdminWallet;
+            }
+            const adminWalletInput = document.getElementById('admin-wallet-input');
+            if (adminWalletInput) {
+                adminWalletInput.value = appState.admin.walletAddress;
+            }
+
+            const savedGateway = localStorage.getItem(STORAGE_KEYS.adminGateway);
+            if (savedGateway) {
+                appState.admin.gateway = savedGateway;
+                const gatewayEl = document.getElementById('admin-gateway-select');
+                if (gatewayEl) gatewayEl.value = savedGateway;
+            }
+
+            const savedMinWithdraw = localStorage.getItem(STORAGE_KEYS.adminMinWithdraw);
+            if (savedMinWithdraw && !isNaN(parseFloat(savedMinWithdraw))) {
+                appState.admin.minWithdraw = parseFloat(savedMinWithdraw);
+                const minEl = document.getElementById('admin-min-withdraw');
+                if (minEl) minEl.value = appState.admin.minWithdraw;
+            }
+
+            const savedSplit = localStorage.getItem(STORAGE_KEYS.adminSplit);
+            if (savedSplit) {
+                try {
+                    const parsed = JSON.parse(savedSplit);
+                    if (typeof parsed.user === 'number' && typeof parsed.fee === 'number' && typeof parsed.admin === 'number') {
+                        appState.admin.split = parsed;
+                        const uEl = document.getElementById('split-user-pct');
+                        const fEl = document.getElementById('split-fee-pct');
+                        const aEl = document.getElementById('split-admin-pct');
+                        if (uEl) uEl.value = parsed.user;
+                        if (fEl) fEl.value = parsed.fee;
+                        if (aEl) aEl.value = parsed.admin;
+                    }
+                } catch (e) {}
+            }
+
+            const savedUserWallet = localStorage.getItem(STORAGE_KEYS.userWallet);
+            const userWalletInput = document.getElementById('wallet-address');
+            if (savedUserWallet && userWalletInput) {
+                userWalletInput.value = savedUserWallet;
+            }
+        }
+
+        function persistUserWalletDraft() {
+            const input = document.getElementById('wallet-address');
+            if (!input) return;
+            localStorage.setItem(STORAGE_KEYS.userWallet, input.value.trim());
+        }
+
+        function saveUserWalletAddress() {
+            const input = document.getElementById('wallet-address');
+            if (!input) return;
+            const addr = input.value.trim();
+            if (addr.length < 15) {
+                showToast('آدرس کیف پول معتبر نیست.', 'error');
+                return;
+            }
+            localStorage.setItem(STORAGE_KEYS.userWallet, addr);
+            showToast('آدرس کیف پول در مرورگر ذخیره شد.', 'success');
+        }
+
+        // --- کنترل ورود با رمز به بخش مدیریت ---
+        function openAdminAuthModal() {
+            const modal = document.getElementById('admin-auth-modal');
+            const input = document.getElementById('admin-pass-input');
+            if (input) input.value = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (input) input.focus();
+            }
+            lucide.createIcons();
+        }
+
+        function closeAdminAuthModal() {
+            const modal = document.getElementById('admin-auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-pass-input');
+            const entered = input ? input.value : '';
+            if (entered === ADMIN_PASSCODE) {
+                isAdminUnlocked = true;
+                closeAdminAuthModal();
+                renderTabContent('admin');
+                showToast('ورود به بخش مدیریت انجام شد.', 'success');
+            } else {
+                showToast('رمز عبور مدیریت اشتباه است.', 'error');
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminUnlocked = false;
+            renderTabContent('tasks');
+            showToast('بخش مدیریت قفل شد.', 'success');
+        }
+
         // --- مقداردهی اولیه هنگام بارگذاری صفحه ---
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            loadSavedWalletsAndAdmin();
             initFaucetSystem();
             updateDashboardUI();
             updateRevenuePoolUI();
+            validateSplitPercentages();
             updateCampaignCostPreview();
             renderTasks();
             renderCampaigns();
@@ -1493,7 +1648,7 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
             }
         }
 
-        // --- ذخیره تنظیمات ادمین ---
+        // --- ذخیره تنظیمات ادمین و کیف پول در localStorage ---
         function saveAdminSettings() {
             const u = parseInt(document.getElementById('split-user-pct').value, 10) || 0;
             const f = parseInt(document.getElementById('split-fee-pct').value, 10) || 0;
@@ -1510,14 +1665,22 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
                 return;
             }
 
+            const gateway = document.getElementById('admin-gateway-select').value;
+            const minWithdraw = parseFloat(document.getElementById('admin-min-withdraw').value) || 2.0;
+
             appState.admin.walletAddress = wallet;
-            appState.admin.gateway = document.getElementById('admin-gateway-select').value;
-            appState.admin.minWithdraw = parseFloat(document.getElementById('admin-min-withdraw').value) || 2.0;
+            appState.admin.gateway = gateway;
+            appState.admin.minWithdraw = minWithdraw;
             appState.admin.split = { user: u, fee: f, admin: a };
+
+            localStorage.setItem(STORAGE_KEYS.adminWallet, wallet);
+            localStorage.setItem(STORAGE_KEYS.adminGateway, gateway);
+            localStorage.setItem(STORAGE_KEYS.adminMinWithdraw, String(minWithdraw));
+            localStorage.setItem(STORAGE_KEYS.adminSplit, JSON.stringify(appState.admin.split));
 
             updateRevenuePoolUI();
             updateCampaignCostPreview();
-            showToast('تنظیمات کیف پول ادمین و درصد تقسیم درآمد ذخیره شد.', 'success');
+            showToast('تنظیمات کیف پول ادمین و درصد تقسیم درآمد در مرورگر ذخیره شد.', 'success');
         }
 
         // --- برداشت سود خالص ادمین به کیف پول ---
@@ -1765,6 +1928,14 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
 
         // --- جابه‌جایی بین تب‌ها ---
         function switchTab(tabName) {
+            if (tabName === 'admin' && !isAdminUnlocked) {
+                openAdminAuthModal();
+                return;
+            }
+            renderTabContent(tabName);
+        }
+
+        function renderTabContent(tabName) {
             // مخفی کردن تمام تب‌ها
             document.querySelectorAll('.tab-content').forEach(el => {
                 el.classList.add('hidden');
@@ -1826,8 +1997,10 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
                 btn.classList.remove('bg-crypto-primary', 'text-crypto-dark', 'font-bold');
                 btn.classList.add('bg-crypto-card', 'text-gray-300', 'border', 'border-crypto-border');
             });
-            event.target.classList.remove('bg-crypto-card', 'text-gray-300', 'border', 'border-crypto-border');
-            event.target.classList.add('bg-crypto-primary', 'text-crypto-dark', 'font-bold');
+            if (event && event.target) {
+                event.target.classList.remove('bg-crypto-card', 'text-gray-300', 'border', 'border-crypto-border');
+                event.target.classList.add('bg-crypto-primary', 'text-crypto-dark', 'font-bold');
+            }
 
             renderTasks();
         }
@@ -2085,6 +2258,8 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
                 return;
             }
 
+            localStorage.setItem(STORAGE_KEYS.userWallet, address);
+
             // کسر از موجودی
             appState.balance = parseFloat((appState.balance - amount).toFixed(3));
             const netAmount = (amount - fee).toFixed(3);
@@ -2103,8 +2278,10 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
                 status: 'در حال پردازش'
             });
 
-            // ریست کردن فرم
-            document.getElementById('withdraw-form').reset();
+            // ریست کردن مبلغ و حفظ آدرس کیف پول در localStorage
+            document.getElementById('withdraw-amount').value = '';
+            const savedAddr = localStorage.getItem(STORAGE_KEYS.userWallet) || '';
+            document.getElementById('wallet-address').value = savedAddr;
             updateFee();
             updateDashboardUI();
             renderTransactions();
