@@ -1071,7 +1071,7 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
                     <label for="admin-pass-input" class="block text-xs text-gray-300 mb-1.5">رمز عبور مدیریت را وارد کنید:</label>
                     <input type="password" id="admin-pass-input" required placeholder="رمز مدیریت"
                         class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crypto-primary">
-                    <p class="text-[10px] text-gray-500 mt-1.5">رمز پیش‌فرض: <span class="font-mono text-gray-300">admin123</span> (در کد قابل تغییر است؛ برای امنیت واقعی به بک‌اند نیاز است).</p>
+                    <p class="text-[10px] text-gray-500 mt-1.5">رمز اختصاصی مدیریت را وارد کنید.</p>
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl crypto-purple-bg text-white font-bold text-xs hover:opacity-95 transition-all">
                     تایید و باز کردن مدیریت
@@ -1151,7 +1151,7 @@ app.listen(3000, () => console.log('CryptoTask Backend running on port 3000'));<
 
     <script>
         // --- رمز ساده بخش مدیریت و کلیدهای ذخیره‌سازی محلی ---
-        const ADMIN_PASSCODE = 'admin123';
+        const ADMIN_PASSCODE = '38669a22de1e73f38908b02a01c571e1';
         const STORAGE_KEYS = {
             adminWallet: 'cryptotask_admin_wallet_v1',
             adminGateway: 'cryptotask_admin_gateway_v1',
