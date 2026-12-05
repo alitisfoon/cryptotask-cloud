@@ -42,25 +42,30 @@
         ::-webkit-scrollbar-thumb { background: #262F40; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #00F5D4; }
         .glass-panel {
-            background: rgba(21, 26, 35, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(21, 26, 35, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .crypto-gradient-text {
-            background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 50%, #9D4EDD 100%);
+            background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 55%, #B565FF 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .crypto-gradient-bg { background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 100%); }
         .crypto-purple-bg { background: linear-gradient(135deg, #7B2CBF 0%, #3A86FF 100%); }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.25); }
+            50% { box-shadow: 0 0 24px 2px rgba(0, 245, 212, 0.14); }
+        }
+        .glow-card { animation: pulseGlow 3.2s infinite ease-in-out; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crypto-primary selection:text-crypto-dark">
 
     <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-crypto-secondary/20 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-crypto-primary/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-[-12%] right-[-6%] w-[28rem] h-[28rem] bg-crypto-secondary/20 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-[-12%] left-[-6%] w-[28rem] h-[28rem] bg-crypto-primary/15 rounded-full blur-[130px]"></div>
     </div>
 
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -68,7 +73,6 @@
     <!-- ==================== صفحه ۱: ورود و ثبت‌نام با کارت رمزارز USD ==================== -->
     <section id="auth-screen" class="min-h-screen flex flex-col justify-center items-center px-4 py-8">
         <div class="w-full max-w-4xl">
-            <!-- نوار بالا -->
             <div class="flex items-center justify-between mb-6">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl crypto-gradient-bg flex items-center justify-center text-crypto-dark font-black text-xl shadow-lg shadow-crypto-primary/20">
@@ -87,12 +91,12 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <!-- ستون معرفی رمزارز USD (USDT) -->
-                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border flex flex-col justify-between relative overflow-hidden">
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border flex flex-col justify-between relative overflow-hidden glow-card">
                     <div class="absolute -top-20 -right-20 w-56 h-56 bg-crypto-usdt/15 rounded-full blur-3xl pointer-events-none"></div>
 
                     <div class="space-y-4 relative z-10">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crypto-usdt/15 border border-crypto-usdt/30 text-crypto-usdt text-xs font-bold">
-                            <span class="w-2 h-2 rounded-full bg-crypto-usdt"></span>
+                            <span class="w-2 h-2 rounded-full bg-crypto-usdt animate-pulse"></span>
                             <span data-i18n="usdBadge">پاداش مستقیم رمزارز USD (USDT)</span>
                         </div>
 
@@ -105,8 +109,7 @@
                         </p>
                     </div>
 
-                    <!-- کارت ویژه رمزارز USD -->
-                    <div class="my-6 bg-gradient-to-br from-[#132320] via-crypto-card to-[#171B2E] border border-crypto-usdt/40 rounded-2xl p-5 shadow-xl relative z-10">
+                    <div class="my-6 bg-gradient-to-br from-[#132522] via-crypto-card to-[#171C33] border border-crypto-usdt/45 rounded-2xl p-5 shadow-xl relative z-10">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center gap-3">
                                 <div class="w-11 h-11 rounded-2xl bg-crypto-usdt/20 border border-crypto-usdt/40 text-crypto-usdt flex items-center justify-center font-black text-xl">
@@ -212,7 +215,7 @@
                     </div>
                 </div>
 
-                <!-- ناوبری دسکتاپ + منوی کرکره‌ای برای گزینه‌های اضافه و مدیریت -->
+                <!-- ناوبری دسکتاپ + منوی کرکره‌ای -->
                 <nav class="hidden xl:flex items-center gap-1 bg-crypto-dark/60 p-1.5 rounded-xl border border-crypto-border">
                     <button onclick="switchTab('faucet')" id="nav-faucet" class="nav-btn active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-crypto-card text-crypto-primary shadow-sm whitespace-nowrap">
                         <i data-lucide="droplets" class="w-4 h-4 text-crypto-primary"></i>
@@ -240,7 +243,7 @@
                         <span data-i18n="navReferral">زیرمجموعه</span>
                     </button>
 
-                    <!-- منوی کرکره‌ای (Dropdown) شامل تنظیمات و مدیریت -->
+                    <!-- منوی کرکره‌ای (Dropdown) -->
                     <div class="relative">
                         <button type="button" onclick="toggleMoreDropdown(event)" class="flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-crypto-card/60 transition-all whitespace-nowrap">
                             <span data-i18n="navMore">بیشتر</span>
@@ -278,9 +281,21 @@
 
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8">
             
+            <!-- نوار زنده فعالیت کاربران برای جذابیت و پویایی -->
+            <section class="mb-5 glass-panel rounded-xl px-4 py-2.5 border border-crypto-border/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                    <span class="text-[11px] font-bold text-emerald-400 shrink-0" data-i18n="liveLabel">فعالیت زنده:</span>
+                    <span id="live-activity-text" class="text-xs text-gray-300 truncate font-mono" dir="ltr">User #4821 claimed +0.029 USDT on 4-Min Faucet</span>
+                </div>
+                <button type="button" onclick="focusCaptchaQuick()" class="px-3 py-1 rounded-lg crypto-gradient-bg text-crypto-dark text-[11px] font-extrabold shrink-0 hover:opacity-95 transition-all" data-i18n="quickClaimBtn">
+                    دریافت سریع
+                </button>
+            </section>
+
             <!-- آمار کاربر -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="glass-panel rounded-2xl p-5">
+                <div class="glass-panel rounded-2xl p-5 hover:border-crypto-usdt/40 transition-colors">
                     <div class="flex justify-between items-start mb-2">
                         <div>
                             <p class="text-xs text-gray-400" data-i18n="statBalanceTitle">موجودی قابل برداشت</p>
@@ -294,7 +309,7 @@
                     </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5">
+                <div class="glass-panel rounded-2xl p-5 hover:border-crypto-accent/40 transition-colors">
                     <div class="flex justify-between items-start mb-2">
                         <div>
                             <p class="text-xs text-gray-400" data-i18n="statCompletedTitle">وظایف انجام‌شده</p>
@@ -303,12 +318,12 @@
                         <div class="p-2.5 rounded-xl bg-crypto-accent/15 text-crypto-accent"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
                     </div>
                     <div class="w-full bg-crypto-dark rounded-full h-1.5 mt-2 overflow-hidden">
-                        <div id="daily-progress-bar" class="bg-crypto-accent h-1.5 rounded-full" style="width: 60%"></div>
+                        <div id="daily-progress-bar" class="bg-crypto-accent h-1.5 rounded-full transition-all duration-500" style="width: 60%"></div>
                     </div>
                     <p class="text-[11px] text-gray-400 mt-1 flex justify-between"><span data-i18n="dailyGoalLabel">هدف روزانه:</span><span id="daily-goal-text">18 / 30</span></p>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5">
+                <div class="glass-panel rounded-2xl p-5 hover:border-purple-400/40 transition-colors">
                     <div class="flex justify-between items-start mb-2">
                         <div>
                             <p class="text-xs text-gray-400" data-i18n="statLevelTitle">سطح حساب کاربری</p>
@@ -322,7 +337,7 @@
                     </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5">
+                <div class="glass-panel rounded-2xl p-5 hover:border-crypto-primary/40 transition-colors">
                     <div class="flex justify-between items-start mb-2">
                         <div>
                             <p class="text-xs text-gray-400" data-i18n="statRefTitle">پورسانت زیرمجموعه‌ها</p>
@@ -895,6 +910,14 @@
         let faucetCaptchaAnswer = 12;
         let modalCaptchaAnswer = 13;
 
+        const LIVE_FEED_ITEMS = [
+            'User #4821 claimed +0.029 USDT on 4-Min Faucet',
+            'User #1904 completed Shortlink #2 (+0.632 USDT)',
+            'User #7310 finished PTC Task (+0.172 USDT)',
+            'User #5528 earned +0.029 USDT from Faucet'
+        ];
+        let liveFeedIndex = 0;
+
         const I18N = {
             fa: {
                 brandName: 'تیسفون تسک',
@@ -923,6 +946,8 @@
                 navMore: 'بیشتر',
                 navAdmin: 'تنظیمات و مدیریت',
                 footerAdminLink: 'مدیریت',
+                liveLabel: 'فعالیت زنده:',
+                quickClaimBtn: 'دریافت سریع',
                 statBalanceTitle: 'موجودی قابل برداشت',
                 statTokenEq: 'معادل توکن:',
                 statCompletedTitle: 'وظایف انجام‌شده',
@@ -1046,6 +1071,8 @@
                 navMore: 'More',
                 navAdmin: 'Settings & Admin',
                 footerAdminLink: 'Admin',
+                liveLabel: 'Live Activity:',
+                quickClaimBtn: 'Quick Claim',
                 statBalanceTitle: 'Available Balance',
                 statTokenEq: 'Token Value:',
                 statCompletedTitle: 'Completed Tasks',
@@ -1102,7 +1129,7 @@
                 splitUserLabel: 'User Pool (%)',
                 splitFeeLabel: 'Reserve (%)',
                 splitAdminLabel: 'Admin Share (%)',
-                splitMust100: 'Percentages must sum to exactly 100%:',
+                splitMust100: 'Percentages must sum to 100%:',
                 adminTotalInflowLabel: 'Total Inflow',
                 adminUserPoolLabel: 'User Pool Balance',
                 adminSaveBtn: 'Save Settings',
@@ -1145,6 +1172,22 @@
         };
 
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key; }
+
+        function rotateLiveFeed() {
+            const el = document.getElementById('live-activity-text');
+            if (!el) return;
+            liveFeedIndex = (liveFeedIndex + 1) % LIVE_FEED_ITEMS.length;
+            el.textContent = LIVE_FEED_ITEMS[liveFeedIndex];
+        }
+
+        function focusCaptchaQuick() {
+            switchTab('faucet');
+            const input = document.getElementById('faucet-captcha-answer');
+            if (input) {
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => input.focus(), 250);
+            }
+        }
 
         function applyLanguage() {
             const isEn = currentLang === 'en';
@@ -1393,6 +1436,7 @@
             validateSplitPercentages();
             updateCampaignCostPreview();
             updateFee();
+            setInterval(rotateLiveFeed, 4500);
 
             const savedUserRaw = localStorage.getItem(STORAGE_KEYS.currentUser);
             if (savedUserRaw) {
@@ -1436,7 +1480,7 @@
                 const finalReward = (sl.userReward * appState.bonusMultiplier).toFixed(3);
                 const disabled = sl.viewsLeft <= 0;
                 const card = document.createElement('div');
-                card.className = `glass-panel rounded-2xl p-5 border ${disabled ? 'border-gray-700 opacity-60' : 'border-amber-500/30 hover:border-amber-400'} flex flex-col justify-between`;
+                card.className = `glass-panel rounded-2xl p-5 border ${disabled ? 'border-gray-700 opacity-60' : 'border-amber-500/30 hover:border-amber-400'} flex flex-col justify-between transition-all`;
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -1693,7 +1737,7 @@
                 const desc = currentLang === 'en' ? task.descEn : task.descFa;
                 const cat = currentLang === 'en' ? task.categoryEn : task.categoryFa;
                 const card = document.createElement('div');
-                card.className = `glass-panel rounded-2xl p-5 border ${task.completed ? 'border-emerald-500/30 opacity-65' : 'border-crypto-border hover:border-crypto-primary/50'} flex flex-col justify-between`;
+                card.className = `glass-panel rounded-2xl p-5 border ${task.completed ? 'border-emerald-500/30 opacity-65' : 'border-crypto-border hover:border-crypto-primary/50'} flex flex-col justify-between transition-all`;
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
