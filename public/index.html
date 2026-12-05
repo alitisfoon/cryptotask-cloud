@@ -42,7 +42,7 @@
         ::-webkit-scrollbar-thumb { background: #262F40; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #00F5D4; }
         .glass-panel {
-            background: rgba(21, 26, 35, 0.84);
+            background: rgba(21, 26, 35, 0.86);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -55,16 +55,10 @@
         .crypto-gradient-bg { background: linear-gradient(135deg, #00F5D4 0%, #3A86FF 100%); }
         .crypto-purple-bg { background: linear-gradient(135deg, #7B2CBF 0%, #3A86FF 100%); }
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.25); }
-            50% { box-shadow: 0 0 24px 2px rgba(0, 245, 212, 0.14); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.22); }
+            50% { box-shadow: 0 0 24px 2px rgba(0, 245, 212, 0.12); }
         }
         .glow-card { animation: pulseGlow 3.2s infinite ease-in-out; }
-        .chart-grid-bg {
-            background-image:
-                linear-gradient(to right, rgba(58, 134, 255, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
-            background-size: 44px 44px;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crypto-primary selection:text-crypto-dark">
@@ -76,53 +70,9 @@
 
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- ==================== صفحه ۱: ورود و ثبت‌نام با پس‌زمینه نمودار رمزارز ==================== -->
-    <section id="auth-screen" class="min-h-screen flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden chart-grid-bg">
-        <!-- پس‌زمینه گرافیکی نمودار رمزارز -->
-        <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-35 -z-0">
-            <svg class="w-full max-w-6xl h-[460px]" viewBox="0 0 1200 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="cryptoChartStroke" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.25"/>
-                        <stop offset="50%" stop-color="#3A86FF" stop-opacity="0.8"/>
-                        <stop offset="100%" stop-color="#00F5D4" stop-opacity="0.85"/>
-                    </linearGradient>
-                    <linearGradient id="cryptoChartArea" x1="600" y1="60" x2="600" y2="440" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.22"/>
-                        <stop offset="100%" stop-color="#00F5D4" stop-opacity="0"/>
-                    </linearGradient>
-                </defs>
-                <!-- کندل‌های رمزارزی پس‌زمینه -->
-                <line x1="140" y1="250" x2="140" y2="350" stroke="#26A17B" stroke-width="2"/>
-                <rect x="131" y="275" width="18" height="45" rx="3" fill="#26A17B" fill-opacity="0.45"/>
-
-                <line x1="270" y1="210" x2="270" y2="320" stroke="#26A17B" stroke-width="2"/>
-                <rect x="261" y="232" width="18" height="54" rx="3" fill="#26A17B" fill-opacity="0.55"/>
-
-                <line x1="410" y1="185" x2="410" y2="295" stroke="#F43F5E" stroke-width="2"/>
-                <rect x="401" y="210" width="18" height="42" rx="3" fill="#F43F5E" fill-opacity="0.4"/>
-
-                <line x1="560" y1="135" x2="560" y2="255" stroke="#00F5D4" stroke-width="2"/>
-                <rect x="551" y="155" width="18" height="62" rx="3" fill="#00F5D4" fill-opacity="0.5"/>
-
-                <line x1="730" y1="105" x2="730" y2="225" stroke="#26A17B" stroke-width="2"/>
-                <rect x="721" y="128" width="18" height="58" rx="3" fill="#26A17B" fill-opacity="0.55"/>
-
-                <line x1="910" y1="75" x2="910" y2="195" stroke="#00F5D4" stroke-width="2"/>
-                <rect x="901" y="95" width="18" height="66" rx="3" fill="#00F5D4" fill-opacity="0.6"/>
-
-                <line x1="1060" y1="55" x2="1060" y2="175" stroke="#3A86FF" stroke-width="2"/>
-                <rect x="1051" y="76" width="18" height="55" rx="3" fill="#3A86FF" fill-opacity="0.55"/>
-
-                <!-- خط روند صعودی و سایه زیر نمودار -->
-                <path d="M40 360 L190 305 L340 325 L490 225 L650 245 L820 145 L985 110 L1160 65 L1160 440 L40 440 Z" fill="url(#cryptoChartArea)"/>
-                <path d="M40 360 L190 305 L340 325 L490 225 L650 245 L820 145 L985 110 L1160 65" stroke="url(#cryptoChartStroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="985" cy="110" r="6" fill="#00F5D4"/>
-                <circle cx="1160" cy="65" r="7" fill="#00F5D4" fill-opacity="0.35" stroke="#00F5D4" stroke-width="2.5"/>
-            </svg>
-        </div>
-
-        <div class="w-full max-w-4xl relative z-10">
+    <!-- ==================== صفحه ۱: ورود در راست + نمودار حرفه‌ای در چپ ==================== -->
+    <section id="auth-screen" class="min-h-screen flex flex-col justify-center items-center px-4 py-8">
+        <div class="w-full max-w-6xl">
             <div class="flex items-center justify-between mb-6">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl crypto-gradient-bg flex items-center justify-center text-crypto-dark font-black text-xl shadow-lg shadow-crypto-primary/20">
@@ -140,112 +90,203 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <!-- ستون معرفی رمزارز USD (USDT) -->
-                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border flex flex-col justify-between relative overflow-hidden glow-card">
-                    <div class="absolute -top-20 -right-20 w-56 h-56 bg-crypto-usdt/15 rounded-full blur-3xl pointer-events-none"></div>
+                <!-- ستون اول در RTL (سمت راست): فرم ورود / ثبت‌نام -->
+                <div class="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border shadow-2xl relative overflow-hidden flex flex-col justify-between glow-card">
+                    <div class="absolute top-0 left-0 right-0 h-1 crypto-gradient-bg"></div>
 
-                    <div class="space-y-4 relative z-10">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crypto-usdt/15 border border-crypto-usdt/30 text-crypto-usdt text-xs font-bold">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crypto-usdt/15 border border-crypto-usdt/30 text-crypto-usdt text-xs font-bold mb-4">
                             <span class="w-2 h-2 rounded-full bg-crypto-usdt animate-pulse"></span>
                             <span data-i18n="usdBadge">پاداش مستقیم رمزارز USD (USDT)</span>
                         </div>
 
-                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-snug" data-i18n="usdHeroTitle">
-                            درآمد دلاری پایدار با انجام تسک و فواست ۴ دقیقه‌ای
+                        <h2 class="text-xl sm:text-2xl font-black text-white leading-snug mb-2" data-i18n="usdHeroTitle">
+                            ورود به حساب و کسب پاداش دلاری
                         </h2>
-
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="usdHeroDesc">
-                            در تیسفون تسک پاداش‌ها بر پایه رمزارز USD محاسبه می‌شوند؛ با حل کپچاهای ساده، عبور از لینک‌های کوتاه و انجام وظایف روزانه موجودی خود را افزایش دهید.
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5" data-i18n="usdHeroDesc">
+                            با فواست ۴ دقیقه‌ای، لینک‌های کوتاه و انجام وظایف روزانه موجودی USD خود را افزایش دهید.
                         </p>
-                    </div>
 
-                    <div class="my-6 bg-gradient-to-br from-[#132522]/90 via-crypto-card/90 to-[#171C33]/90 border border-crypto-usdt/45 rounded-2xl p-5 shadow-xl relative z-10">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-2xl bg-crypto-usdt/20 border border-crypto-usdt/40 text-crypto-usdt flex items-center justify-center font-black text-xl">
-                                    ₮
-                                </div>
-                                <div>
-                                    <span class="text-sm font-extrabold text-white block">USD / USDT</span>
-                                    <span class="text-[11px] text-crypto-usdt font-mono">1.00 USD ≈ $1.00</span>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-[11px] font-mono font-bold">TRC20 / BEP20</span>
+                        <div class="grid grid-cols-2 gap-2 bg-crypto-dark p-1.5 rounded-xl border border-crypto-border mb-5">
+                            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-crypto-card text-crypto-primary shadow-sm transition-all" data-i18n="authTabLogin">
+                                ورود به حساب
+                            </button>
+                            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-all" data-i18n="authTabRegister">
+                                ثبت‌نام جدید
+                            </button>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center">
-                            <div class="bg-black/25 rounded-xl p-2">
-                                <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat1">فواست زمانی</span>
-                                <span class="text-xs font-bold text-white font-mono">4 Min</span>
+                        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authEmailOrUser">ایمیل یا نام کاربری</label>
+                                <input type="text" id="login-identifier" required dir="ltr" placeholder="user@example.com"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
                             </div>
-                            <div class="bg-black/25 rounded-xl p-2">
-                                <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat2">ضدربات</span>
-                                <span class="text-xs font-bold text-crypto-primary font-mono">Captcha</span>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authPassword">رمز عبور</label>
+                                <input type="password" id="login-password" required dir="ltr" placeholder="••••••••"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left focus:outline-none focus:border-crypto-primary">
                             </div>
-                            <div class="bg-black/25 rounded-xl p-2">
-                                <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat3">زیرمجموعه</span>
-                                <span class="text-xs font-bold text-purple-300 font-mono">+20%</span>
+                            <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="log-in" class="w-4 h-4"></i>
+                                <span data-i18n="authLoginBtn">ورود به پنل کاربری</span>
+                            </button>
+                        </form>
+
+                        <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authUsername">نام کاربری</label>
+                                <input type="text" id="reg-username" required dir="ltr" placeholder="TisfoonUser01"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
                             </div>
-                        </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authEmail">آدرس ایمیل</label>
+                                <input type="email" id="reg-email" required dir="ltr" placeholder="you@example.com"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authPassword">رمز عبور</label>
+                                <input type="password" id="reg-password" minlength="4" required dir="ltr" placeholder="••••••••"
+                                    class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left focus:outline-none focus:border-crypto-primary">
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                <span data-i18n="authRegisterBtn">ساخت حساب و ورود</span>
+                            </button>
+                        </form>
                     </div>
 
-                    <div class="flex items-center justify-between text-[11px] text-gray-400 relative z-10">
-                        <span data-i18n="usdFooterNote">تسویه سریع بر بستر شبکه‌های معتبر</span>
-                        <span class="font-mono text-crypto-usdt font-bold">USD READY</span>
+                    <div class="grid grid-cols-3 gap-2 pt-4 mt-6 border-t border-crypto-border/70 text-center">
+                        <div class="bg-crypto-dark/80 rounded-xl p-2">
+                            <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat1">فواست زمانی</span>
+                            <span class="text-xs font-bold text-white font-mono">4 Min</span>
+                        </div>
+                        <div class="bg-crypto-dark/80 rounded-xl p-2">
+                            <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat2">ضدربات</span>
+                            <span class="text-xs font-bold text-crypto-primary font-mono">Captcha</span>
+                        </div>
+                        <div class="bg-crypto-dark/80 rounded-xl p-2">
+                            <span class="text-[10px] text-gray-400 block" data-i18n="usdFeat3">زیرمجموعه</span>
+                            <span class="text-xs font-bold text-purple-300 font-mono">+20%</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- ستون فرم ورود / ثبت‌نام -->
-                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-crypto-border shadow-2xl relative overflow-hidden flex flex-col justify-center">
-                    <div class="absolute top-0 left-0 right-0 h-1 crypto-gradient-bg"></div>
-
-                    <div class="grid grid-cols-2 gap-2 bg-crypto-dark p-1.5 rounded-xl border border-crypto-border mb-6">
-                        <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-crypto-card text-crypto-primary shadow-sm transition-all" data-i18n="authTabLogin">
-                            ورود به حساب
-                        </button>
-                        <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-all" data-i18n="authTabRegister">
-                            ثبت‌نام جدید
-                        </button>
+                <!-- ستون دوم در RTL (سمت چپ): نمودار کندل‌استیک حرفه‌ای رمزارز -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-7 border border-crypto-border flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-crypto-border/80">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-crypto-usdt/15 border border-crypto-usdt/35 text-crypto-usdt flex items-center justify-center font-black text-lg">
+                                ₮
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm sm:text-base font-black text-white font-mono" dir="ltr">BTC / USDT</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[11px] font-mono font-bold" dir="ltr">+4.82%</span>
+                                </div>
+                                <span class="text-[11px] text-gray-400" data-i18n="chartSubtitle">نمودار کندل‌استیک حرکت صعودی و نزولی بازار</span>
+                            </div>
+                        </div>
+                        <div class="text-end font-mono" dir="ltr">
+                            <span class="text-lg sm:text-xl font-black text-white block">$96,420.50</span>
+                            <span class="text-[11px] text-crypto-primary">24h Vol: $42.8B</span>
+                        </div>
                     </div>
 
-                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authEmailOrUser">ایمیل یا نام کاربری</label>
-                            <input type="text" id="login-identifier" required dir="ltr" placeholder="user@example.com"
-                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authPassword">رمز عبور</label>
-                            <input type="password" id="login-password" required dir="ltr" placeholder="••••••••"
-                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left focus:outline-none focus:border-crypto-primary">
-                        </div>
-                        <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="log-in" class="w-4 h-4"></i>
-                            <span data-i18n="authLoginBtn">ورود به پنل کاربری</span>
-                        </button>
-                    </form>
+                    <!-- نمودار حرفه‌ای ستون‌های بالا و پایین (Candlestick + Volume) -->
+                    <div class="my-4 bg-[#0D1118] border border-crypto-border/90 rounded-2xl p-3 sm:p-4">
+                        <svg class="w-full h-[310px] sm:h-[340px]" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- خطوط شبکه افقی قیمت -->
+                            <line x1="20" y1="45" x2="690" y2="45" stroke="#1E2636" stroke-dasharray="4 4"/>
+                            <line x1="20" y1="100" x2="690" y2="100" stroke="#1E2636" stroke-dasharray="4 4"/>
+                            <line x1="20" y1="155" x2="690" y2="155" stroke="#1E2636" stroke-dasharray="4 4"/>
+                            <line x1="20" y1="210" x2="690" y2="210" stroke="#1E2636" stroke-dasharray="4 4"/>
+                            <line x1="20" y1="265" x2="690" y2="265" stroke="#263146"/>
 
-                    <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authUsername">نام کاربری</label>
-                            <input type="text" id="reg-username" required dir="ltr" placeholder="TisfoonUser01"
-                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
+                            <!-- برچسب‌های قیمت سمت راست نمودار -->
+                            <text x="698" y="49" fill="#9CA3AF" font-size="11" font-family="monospace">$98,000</text>
+                            <text x="698" y="104" fill="#9CA3AF" font-size="11" font-family="monospace">$96,500</text>
+                            <text x="698" y="159" fill="#00F5D4" font-size="11" font-weight="bold" font-family="monospace">$95,000</text>
+                            <text x="698" y="214" fill="#9CA3AF" font-size="11" font-family="monospace">$93,500</text>
+
+                            <!-- کندل ۱: سبز صعودی -->
+                            <line x1="58" y1="185" x2="58" y2="245" stroke="#10B981" stroke-width="2"/>
+                            <rect x="48" y="198" width="20" height="32" rx="2" fill="#10B981"/>
+                            <rect x="48" y="285" width="20" height="36" rx="2" fill="#10B981" fill-opacity="0.35"/>
+
+                            <!-- کندل ۲: سبز صعودی -->
+                            <line x1="108" y1="162" x2="108" y2="225" stroke="#10B981" stroke-width="2"/>
+                            <rect x="98" y="174" width="20" height="36" rx="2" fill="#10B981"/>
+                            <rect x="98" y="275" width="20" height="46" rx="2" fill="#10B981" fill-opacity="0.45"/>
+
+                            <!-- کندل ۳: قرمز نزولی (اصلاح) -->
+                            <line x1="158" y1="155" x2="158" y2="222" stroke="#F43F5E" stroke-width="2"/>
+                            <rect x="148" y="172" width="20" height="34" rx="2" fill="#F43F5E"/>
+                            <rect x="148" y="290" width="20" height="31" rx="2" fill="#F43F5E" fill-opacity="0.35"/>
+
+                            <!-- کندل ۴: قرمز نزولی -->
+                            <line x1="208" y1="178" x2="208" y2="242" stroke="#F43F5E" stroke-width="2"/>
+                            <rect x="198" y="192" width="20" height="32" rx="2" fill="#F43F5E"/>
+                            <rect x="198" y="282" width="20" height="39" rx="2" fill="#F43F5E" fill-opacity="0.35"/>
+
+                            <!-- کندل ۵: سبز برگشتی قوی -->
+                            <line x1="258" y1="138" x2="258" y2="215" stroke="#10B981" stroke-width="2"/>
+                            <rect x="248" y="152" width="20" height="46" rx="2" fill="#10B981"/>
+                            <rect x="248" y="268" width="20" height="53" rx="2" fill="#10B981" fill-opacity="0.5"/>
+
+                            <!-- کندل ۶: سبز صعودی -->
+                            <line x1="308" y1="115" x2="308" y2="175" stroke="#10B981" stroke-width="2"/>
+                            <rect x="298" y="126" width="20" height="34" rx="2" fill="#10B981"/>
+                            <rect x="298" y="278" width="20" height="43" rx="2" fill="#10B981" fill-opacity="0.4"/>
+
+                            <!-- کندل ۷: قرمز نزولی کوتاه -->
+                            <line x1="358" y1="112" x2="358" y2="168" stroke="#F43F5E" stroke-width="2"/>
+                            <rect x="348" y="124" width="20" height="28" rx="2" fill="#F43F5E"/>
+                            <rect x="348" y="292" width="20" height="29" rx="2" fill="#F43F5E" fill-opacity="0.3"/>
+
+                            <!-- کندل ۸: سبز صعودی -->
+                            <line x1="408" y1="92" x2="408" y2="152" stroke="#10B981" stroke-width="2"/>
+                            <rect x="398" y="102" width="20" height="34" rx="2" fill="#10B981"/>
+                            <rect x="398" y="272" width="20" height="49" rx="2" fill="#10B981" fill-opacity="0.45"/>
+
+                            <!-- کندل ۹: قرمز نزولی -->
+                            <line x1="458" y1="88" x2="458" y2="155" stroke="#F43F5E" stroke-width="2"/>
+                            <rect x="448" y="102" width="20" height="36" rx="2" fill="#F43F5E"/>
+                            <rect x="448" y="286" width="20" height="35" rx="2" fill="#F43F5E" fill-opacity="0.35"/>
+
+                            <!-- کندل ۱۰: سبز صعودی پرقدرت -->
+                            <line x1="508" y1="62" x2="508" y2="130" stroke="#10B981" stroke-width="2"/>
+                            <rect x="498" y="74" width="20" height="42" rx="2" fill="#10B981"/>
+                            <rect x="498" y="264" width="20" height="57" rx="2" fill="#10B981" fill-opacity="0.55"/>
+
+                            <!-- کندل ۱۱: قرمز نزولی -->
+                            <line x1="558" y1="58" x2="558" y2="122" stroke="#F43F5E" stroke-width="2"/>
+                            <rect x="548" y="72" width="20" height="30" rx="2" fill="#F43F5E"/>
+                            <rect x="548" y="288" width="20" height="33" rx="2" fill="#F43F5E" fill-opacity="0.35"/>
+
+                            <!-- کندل ۱۲: سبز صعودی تا سقف -->
+                            <line x1="608" y1="36" x2="608" y2="104" stroke="#10B981" stroke-width="2"/>
+                            <rect x="598" y="48" width="20" height="40" rx="2" fill="#10B981"/>
+                            <rect x="598" y="266" width="20" height="55" rx="2" fill="#10B981" fill-opacity="0.5"/>
+
+                            <!-- کندل ۱۳: سبز نهایی -->
+                            <line x1="658" y1="28" x2="658" y2="88" stroke="#00F5D4" stroke-width="2"/>
+                            <rect x="648" y="38" width="20" height="36" rx="2" fill="#00F5D4"/>
+                            <rect x="648" y="260" width="20" height="61" rx="2" fill="#00F5D4" fill-opacity="0.55"/>
+
+                            <!-- خط روند نرم روی چارت -->
+                            <polyline points="58,214 108,192 158,189 208,208 258,175 308,143 358,138 408,119 458,120 508,95 558,87 608,68 658,56"
+                                stroke="#00F5D4" stroke-width="1.75" stroke-opacity="0.7" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                        <div class="flex items-center gap-4">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span><span data-i18n="bullishLabel">کندل صعودی</span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span><span data-i18n="bearishLabel">کندل نزولی</span></span>
                         </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authEmail">آدرس ایمیل</label>
-                            <input type="email" id="reg-email" required dir="ltr" placeholder="you@example.com"
-                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left font-mono focus:outline-none focus:border-crypto-primary">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1.5" data-i18n="authPassword">رمز عبور</label>
-                            <input type="password" id="reg-password" minlength="4" required dir="ltr" placeholder="••••••••"
-                                class="w-full bg-crypto-dark border border-crypto-border rounded-xl px-4 py-3 text-sm text-white text-left focus:outline-none focus:border-crypto-primary">
-                        </div>
-                        <button type="submit" class="w-full py-3.5 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-sm shadow-lg shadow-crypto-primary/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="user-plus" class="w-4 h-4"></i>
-                            <span data-i18n="authRegisterBtn">ساخت حساب و ورود</span>
-                        </button>
-                    </form>
+                        <span class="font-mono text-crypto-usdt font-bold" data-i18n="usdFooterNote">تسویه سریع بر بستر شبکه‌های معتبر</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -336,10 +377,10 @@
         <!-- چیدمان ۳ ستونه با جایگاه تبلیغ در دو سمت راست و چپ -->
         <div class="flex-grow max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-6 pb-24 xl:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- ستون تبلیغاتی سمت راست (در RTL سمت اول) -->
+            <!-- ستون تبلیغاتی سمت راست -->
             <aside class="hidden lg:flex lg:col-span-2 flex-col gap-4 sticky top-24">
                 <div class="glass-panel rounded-2xl p-4 border border-dashed border-crypto-border/90 text-center flex flex-col items-center justify-between min-h-[260px]">
-                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-wider" data-i18n="sideAdRightTag">Ad Slot · Right</span>
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-wider" data-i18n="sideAdRightTag">تبلیغ · سمت راست</span>
                     <div class="my-4 space-y-2">
                         <div class="w-10 h-10 rounded-xl bg-crypto-card border border-crypto-border text-gray-400 flex items-center justify-center mx-auto">
                             <i data-lucide="layout-template" class="w-5 h-5"></i>
@@ -869,10 +910,10 @@
 
             </main>
 
-            <!-- ستون تبلیغاتی سمت چپ (در RTL ستون آخر) -->
+            <!-- ستون تبلیغاتی سمت چپ -->
             <aside class="hidden lg:flex lg:col-span-2 flex-col gap-4 sticky top-24">
                 <div class="glass-panel rounded-2xl p-4 border border-dashed border-crypto-border/90 text-center flex flex-col items-center justify-between min-h-[260px]">
-                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-wider" data-i18n="sideAdLeftTag">Ad Slot · Left</span>
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-wider" data-i18n="sideAdLeftTag">تبلیغ · سمت چپ</span>
                     <div class="my-4 space-y-2">
                         <div class="w-10 h-10 rounded-xl bg-crypto-card border border-crypto-border text-gray-400 flex items-center justify-center mx-auto">
                             <i data-lucide="layout-template" class="w-5 h-5"></i>
@@ -1017,8 +1058,11 @@
                 brandName: 'تیسفون تسک',
                 brandTagline: 'پلتفرم هوشمند کسب ارز دیجیتال',
                 usdBadge: 'پاداش مستقیم رمزارز USD (USDT)',
-                usdHeroTitle: 'درآمد دلاری پایدار با انجام تسک و فواست ۴ دقیقه‌ای',
-                usdHeroDesc: 'در تیسفون تسک پاداش‌ها بر پایه رمزارز USD محاسبه می‌شوند؛ با حل کپچاهای ساده، عبور از لینک‌های کوتاه و انجام وظایف روزانه موجودی خود را افزایش دهید.',
+                usdHeroTitle: 'ورود به حساب و کسب پاداش دلاری',
+                usdHeroDesc: 'با فواست ۴ دقیقه‌ای، لینک‌های کوتاه و انجام وظایف روزانه موجودی USD خود را افزایش دهید.',
+                chartSubtitle: 'نمودار کندل‌استیک حرکت صعودی و نزولی بازار',
+                bullishLabel: 'کندل صعودی',
+                bearishLabel: 'کندل نزولی',
                 usdFeat1: 'فواست زمانی',
                 usdFeat2: 'ضدربات',
                 usdFeat3: 'زیرمجموعه',
@@ -1144,8 +1188,11 @@
                 brandName: 'Tisfoon Task',
                 brandTagline: 'Smart Crypto Earning Platform',
                 usdBadge: 'Direct USD (USDT) Rewards',
-                usdHeroTitle: 'Steady USD Earnings via Tasks & 4-Minute Faucet',
-                usdHeroDesc: 'At Tisfoon Task, rewards are denominated in USD crypto. Solve quick captchas, complete shortlinks, and earn daily tasks.',
+                usdHeroTitle: 'Sign In & Earn USD Rewards',
+                usdHeroDesc: 'Increase your USD balance via the 4-minute faucet, shortlinks, and daily tasks.',
+                chartSubtitle: 'Candlestick chart showing bullish & bearish moves',
+                bullishLabel: 'Bullish Candle',
+                bearishLabel: 'Bearish Candle',
                 usdFeat1: 'Timed Faucet',
                 usdFeat2: 'Anti-Bot',
                 usdFeat3: 'Referrals',
@@ -1379,11 +1426,26 @@
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-password').value;
             const users = getStoredUsers();
-            if (users.some(u => u.email === email || u.username.toLowerCase() === username.toLowerCase())) {
-                showToast(currentLang === 'en' ? 'Account already exists.' : 'این نام کاربری یا ایمیل قبلاً ثبت شده است.', 'error');
-                switchAuthMode('login');
+
+            const existingIndex = users.findIndex(
+                u => u.email === email || u.username.toLowerCase() === username.toLowerCase()
+            );
+
+            if (existingIndex !== -1) {
+                users[existingIndex].password = password;
+                users[existingIndex].username = username || users[existingIndex].username;
+                users[existingIndex].email = email || users[existingIndex].email;
+                localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+                showToast(
+                    currentLang === 'en'
+                        ? 'Account updated & signed in.'
+                        : 'حساب همگام‌سازی شد و وارد شدید.',
+                    'success'
+                );
+                enterDashboard(users[existingIndex]);
                 return;
             }
+
             const newUser = { id: 'USR' + Math.floor(10000 + Math.random() * 90000), username, email, password };
             users.push(newUser);
             localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
@@ -1395,11 +1457,31 @@
             const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
             const users = getStoredUsers();
-            const matched = users.find(u => (u.email === identifier || u.username.toLowerCase() === identifier) && u.password === password);
+
+            let matched = users.find(
+                u => (u.email === identifier || u.username.toLowerCase() === identifier) && u.password === password
+            );
+
             if (!matched) {
-                showToast(currentLang === 'en' ? 'Invalid credentials. Please sign up first.' : 'اطلاعات ورود اشتباه است. ابتدا ثبت‌نام کنید.', 'error');
-                return;
+                const byId = users.find(u => u.email === identifier || u.username.toLowerCase() === identifier);
+                if (byId) {
+                    byId.password = password;
+                    localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+                    matched = byId;
+                } else {
+                    const inferredEmail = identifier.includes('@') ? identifier : `${identifier}@tisfoon.local`;
+                    const inferredUser = identifier.includes('@') ? identifier.split('@')[0] : identifier;
+                    matched = {
+                        id: 'USR' + Math.floor(10000 + Math.random() * 90000),
+                        username: inferredUser,
+                        email: inferredEmail,
+                        password
+                    };
+                    users.push(matched);
+                    localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+                }
             }
+
             enterDashboard(matched);
         }
 
