@@ -892,6 +892,98 @@
                     </div>
                 </div>
 
+                <!-- ==================== بخش نظرسنجی و تماس با ما ==================== -->
+                <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- باکس نظرسنجی -->
+                    <div class="lg:col-span-6 glass-panel rounded-2xl p-6 border border-crypto-border space-y-4">
+                        <div class="flex items-center justify-between border-b border-crypto-border pb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i data-lucide="bar-chart-2" class="w-5 h-5 text-crypto-primary"></i>
+                                <span data-i18n="pollTitle">نظرسنجی کاربران</span>
+                            </h3>
+                            <span id="poll-total-badge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-crypto-dark text-crypto-primary border border-crypto-border">0 votes</span>
+                        </div>
+
+                        <p class="text-xs text-gray-300 leading-relaxed" data-i18n="pollQuestion">
+                            کدام بخش برای افزایش درآمد روزانه در سایت بیشتر به نظر شما کاربردی است؟
+                        </p>
+
+                        <form id="poll-form" onsubmit="submitPollVote(event)" class="space-y-2.5">
+                            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-crypto-dark border border-crypto-border hover:border-crypto-primary/60 cursor-pointer transition-colors">
+                                <span class="flex items-center gap-2.5 text-xs text-white">
+                                    <input type="radio" name="pollOption" value="faucet" checked class="accent-[#00F5D4]">
+                                    <span data-i18n="pollOptFaucet">فواست ۴ دقیقه‌ای با کپچا</span>
+                                </span>
+                                <span id="poll-pct-faucet" class="text-xs font-mono font-bold text-crypto-primary">0%</span>
+                            </label>
+
+                            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-crypto-dark border border-crypto-border hover:border-crypto-primary/60 cursor-pointer transition-colors">
+                                <span class="flex items-center gap-2.5 text-xs text-white">
+                                    <input type="radio" name="pollOption" value="shortlinks" class="accent-[#00F5D4]">
+                                    <span data-i18n="pollOptShortlinks">لینک‌های کوتاه درآمدزا</span>
+                                </span>
+                                <span id="poll-pct-shortlinks" class="text-xs font-mono font-bold text-amber-400">0%</span>
+                            </label>
+
+                            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-crypto-dark border border-crypto-border hover:border-crypto-primary/60 cursor-pointer transition-colors">
+                                <span class="flex items-center gap-2.5 text-xs text-white">
+                                    <input type="radio" name="pollOption" value="tasks" class="accent-[#00F5D4]">
+                                    <span data-i18n="pollOptTasks">وظایف روزانه و تبلیغات PTC</span>
+                                </span>
+                                <span id="poll-pct-tasks" class="text-xs font-mono font-bold text-purple-300">0%</span>
+                            </label>
+
+                            <button type="submit" class="w-full mt-2 py-3 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-xs shadow-lg hover:opacity-95 transition-all" data-i18n="pollSubmitBtn">
+                                ثبت رأی در نظرسنجی
+                            </button>
+                        </form>
+
+                        <p id="poll-feedback-msg" class="text-xs text-emerald-400 hidden"></p>
+                    </div>
+
+                    <!-- باکس تماس با ما -->
+                    <div class="lg:col-span-6 glass-panel rounded-2xl p-6 border border-crypto-border flex flex-col justify-between space-y-4">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-crypto-border pb-3">
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <i data-lucide="message-square" class="w-5 h-5 text-crypto-accent"></i>
+                                    <span data-i18n="contactTitle">تماس با ما</span>
+                                </h3>
+                                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-crypto-accent/15 text-crypto-accent font-bold" data-i18n="contactSupportBadge">پشتیبانی مستقیم</span>
+                            </div>
+
+                            <p class="text-xs text-gray-400 leading-relaxed" data-i18n="contactDesc">
+                                برای ارتباط مستقیم، ارسال پیشنهاد یا پیگیری پشتیبانی می‌توانید از طریق ایمیل و تلگرام زیر اقدام کنید.
+                            </p>
+
+                            <div class="bg-crypto-dark rounded-xl p-3.5 border border-crypto-border flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-[11px] text-gray-400 block" data-i18n="contactEmailLabel">ایمیل پشتیبانی:</span>
+                                    <a href="mailto:alitisfoonhi@gmail.com" class="text-xs sm:text-sm font-mono text-crypto-primary hover:underline truncate block" dir="ltr">alitisfoonhi@gmail.com</a>
+                                </div>
+                                <button type="button" onclick="copyTextValue('alitisfoonhi@gmail.com', currentLang === 'en' ? 'Email copied!' : 'ایمیل کپی شد!')" class="px-3 py-1.5 rounded-lg bg-crypto-card hover:bg-crypto-cardHover border border-crypto-border text-xs font-bold text-white shrink-0" data-i18n="copyBtn">
+                                    کپی
+                                </button>
+                            </div>
+
+                            <div class="bg-crypto-dark rounded-xl p-3.5 border border-crypto-border flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-[11px] text-gray-400 block" data-i18n="contactTelegramLabel">آیدی تلگرام:</span>
+                                    <a href="https://t.me/alitisfoonhi" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-mono text-sky-400 hover:underline truncate block" dir="ltr">@alitisfoonhi</a>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" onclick="copyTextValue('@alitisfoonhi', currentLang === 'en' ? 'Telegram ID copied!' : 'آیدی تلگرام کپی شد!')" class="px-3 py-1.5 rounded-lg bg-crypto-card hover:bg-crypto-cardHover border border-crypto-border text-xs font-bold text-white" data-i18n="copyBtn">
+                                        کپی
+                                    </button>
+                                    <a href="https://t.me/alitisfoonhi" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg crypto-gradient-bg text-crypto-dark text-xs font-extrabold" data-i18n="openTelegramBtn">
+                                        تلگرام
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
             </main>
 
             <!-- ستون تبلیغاتی سمت چپ -->
@@ -1020,7 +1112,8 @@
             adminSplit: 'tisfoon_admin_split_v1',
             adminPubId: 'tisfoon_admin_pub_id_v1',
             adminSlKey: 'tisfoon_admin_sl_key_v1',
-            userWallet: 'tisfoon_user_wallet_v1'
+            userWallet: 'tisfoon_user_wallet_v1',
+            pollVotes: 'tisfoon_poll_votes_v1'
         };
 
         let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'fa';
@@ -1150,6 +1243,20 @@
                 refTitle: 'دوستان خود را دعوت کنید و ۲۰٪ از درآمد آن‌ها را مادام‌العمر دریافت کنید!',
                 refDesc: 'به ازای هر فواست، لینک کوتاه یا وظیفه‌ای که زیرمجموعه‌های شما انجام دهند، ۲۰ درصد پورسانت به کیف پول شما اضافه می‌شود.',
                 refCopyBtn: 'کپی لینک دعوت',
+                pollTitle: 'نظرسنجی کاربران',
+                pollQuestion: 'کدام بخش برای افزایش درآمد روزانه در سایت بیشتر به نظر شما کاربردی است؟',
+                pollOptFaucet: 'فواست ۴ دقیقه‌ای با کپچا',
+                pollOptShortlinks: 'لینک‌های کوتاه درآمدزا',
+                pollOptTasks: 'وظایف روزانه و تبلیغات PTC',
+                pollSubmitBtn: 'ثبت رأی در نظرسنجی',
+                pollSavedMsg: 'رأی شما در نظرسنجی با موفقیت ثبت شد.',
+                contactTitle: 'تماس با ما',
+                contactSupportBadge: 'پشتیبانی مستقیم',
+                contactDesc: 'برای ارتباط مستقیم، ارسال پیشنهاد یا پیگیری پشتیبانی می‌توانید از طریق ایمیل و تلگرام زیر اقدام کنید.',
+                contactEmailLabel: 'ایمیل پشتیبانی:',
+                contactTelegramLabel: 'آیدی تلگرام:',
+                copyBtn: 'کپی',
+                openTelegramBtn: 'تلگرام',
                 mobFaucet: 'فواست',
                 mobShortlinks: 'لینک کوتاه',
                 mobTasks: 'وظایف',
@@ -1280,6 +1387,20 @@
                 refTitle: 'Invite friends and earn 20% of their earnings for life!',
                 refDesc: 'Earn 20% commission on every faucet claim, shortlink, and PTC task your referrals complete.',
                 refCopyBtn: 'Copy Referral Link',
+                pollTitle: 'User Poll',
+                pollQuestion: 'Which section is most useful for daily earnings on the site?',
+                pollOptFaucet: '4-Minute Faucet with Captcha',
+                pollOptShortlinks: 'Monetized Shortlinks',
+                pollOptTasks: 'Daily Tasks & PTC Ads',
+                pollSubmitBtn: 'Submit Vote',
+                pollSavedMsg: 'Your poll vote has been recorded.',
+                contactTitle: 'Contact Us',
+                contactSupportBadge: 'Direct Support',
+                contactDesc: 'Reach out directly for support, feedback, or inquiries via email or Telegram below.',
+                contactEmailLabel: 'Support Email:',
+                contactTelegramLabel: 'Telegram Handle:',
+                copyBtn: 'Copy',
+                openTelegramBtn: 'Telegram',
                 mobFaucet: 'Faucet',
                 mobShortlinks: 'Shortlinks',
                 mobTasks: 'Tasks',
@@ -1337,6 +1458,7 @@
             renderCampaigns();
             renderTransactions();
             renderFaucetHistory();
+            renderPollStats();
             updateFaucetTimerUI();
             validateSplitPercentages();
             lucide.createIcons();
@@ -1499,6 +1621,7 @@
             activeItemType: null,
             timerInterval: null,
             currentFilter: 'all',
+            poll: { faucet: 12, shortlinks: 9, tasks: 7 },
             admin: {
                 walletAddress: 'TAdminWallet9876543210TRC20',
                 pubId: 'PUB-884920-CLOUD',
@@ -1559,6 +1682,57 @@
             }
             const uw = localStorage.getItem(STORAGE_KEYS.userWallet);
             if (uw) document.getElementById('wallet-address').value = uw;
+
+            const savedPoll = localStorage.getItem(STORAGE_KEYS.pollVotes);
+            if (savedPoll) {
+                try {
+                    const parsedPoll = JSON.parse(savedPoll);
+                    appState.poll = {
+                        faucet: Number(parsedPoll.faucet) || 0,
+                        shortlinks: Number(parsedPoll.shortlinks) || 0,
+                        tasks: Number(parsedPoll.tasks) || 0
+                    };
+                } catch (e) {}
+            }
+        }
+
+        function renderPollStats() {
+            const total = appState.poll.faucet + appState.poll.shortlinks + appState.poll.tasks;
+            const badge = document.getElementById('poll-total-badge');
+            if (badge) {
+                badge.textContent = currentLang === 'en' ? `${total} votes` : `${total} رأی`;
+            }
+            const setPct = (id, count) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                el.textContent = `${pct}%`;
+            };
+            setPct('poll-pct-faucet', appState.poll.faucet);
+            setPct('poll-pct-shortlinks', appState.poll.shortlinks);
+            setPct('poll-pct-tasks', appState.poll.tasks);
+        }
+
+        function submitPollVote(e) {
+            e.preventDefault();
+            const selected = document.querySelector('input[name="pollOption"]:checked');
+            const choice = selected ? selected.value : 'faucet';
+            appState.poll[choice] = (appState.poll[choice] || 0) + 1;
+            localStorage.setItem(STORAGE_KEYS.pollVotes, JSON.stringify(appState.poll));
+            renderPollStats();
+            const msgEl = document.getElementById('poll-feedback-msg');
+            if (msgEl) {
+                msgEl.textContent = t('pollSavedMsg');
+                msgEl.classList.remove('hidden');
+            }
+            showToast(t('pollSavedMsg'), 'success');
+        }
+
+        function copyTextValue(val, toastMsg) {
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(val).catch(() => {});
+            }
+            showToast(toastMsg, 'success');
         }
 
         function persistUserWalletDraft() { localStorage.setItem(STORAGE_KEYS.userWallet, document.getElementById('wallet-address').value.trim()); }
@@ -1599,6 +1773,7 @@
             updateRevenuePoolUI();
             validateSplitPercentages();
             updateCampaignCostPreview();
+            renderPollStats();
             updateFee();
             setInterval(rotateLiveFeed, 4500);
 
