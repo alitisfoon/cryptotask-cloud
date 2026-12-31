@@ -1,3 +1,5 @@
+index.html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" class="dark">
 <head>
@@ -892,6 +894,55 @@
                     </div>
                 </div>
 
+                <!-- ==================== بخش کمبوی روزانه (Daily Combo) ==================== -->
+                <section id="daily-combo-section" class="mt-6 glass-panel rounded-2xl p-6 border border-crypto-border space-y-5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 crypto-purple-bg"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-crypto-border pb-4">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 text-[11px] font-bold mb-1.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                <span id="combo-date-badge" class="font-mono" dir="ltr">2026-12-31</span>
+                            </div>
+                            <h3 class="text-lg font-black text-white flex items-center gap-2">
+                                <span id="combo-title">کمبوی روزانه تیسفون تسک</span>
+                            </h3>
+                            <p id="combo-subtitle" class="text-xs text-gray-400 mt-0.5">
+                                ۳ کارت درست امروز را انتخاب کنید تا پاداش USDT مستقیم به موجودی شما اضافه شود.
+                            </p>
+                        </div>
+
+                        <div class="text-end">
+                            <span class="text-[11px] text-gray-400 block" id="combo-reward-label">پاداش کمبو:</span>
+                            <span id="combo-reward-amount" class="text-lg font-black font-mono text-crypto-primary">+0.500 USDT</span>
+                        </div>
+                    </div>
+
+                    <!-- جایگاه ۳ کارت انتخاب‌شده -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div id="combo-slot-0" class="h-14 rounded-xl bg-crypto-dark border border-dashed border-crypto-border flex items-center justify-center text-xs font-bold text-gray-500">۱</div>
+                        <div id="combo-slot-1" class="h-14 rounded-xl bg-crypto-dark border border-dashed border-crypto-border flex items-center justify-center text-xs font-bold text-gray-500">۲</div>
+                        <div id="combo-slot-2" class="h-14 rounded-xl bg-crypto-dark border border-dashed border-crypto-border flex items-center justify-center text-xs font-bold text-gray-500">۳</div>
+                    </div>
+
+                    <!-- لیست کارت‌های قابل انتخاب -->
+                    <div id="combo-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                        <p id="combo-status-text" class="text-xs text-gray-400"></p>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="resetDailyComboSelection()" id="combo-reset-btn"
+                                class="px-4 py-3 rounded-xl bg-crypto-dark hover:bg-crypto-cardHover border border-crypto-border text-xs font-bold text-gray-300 transition-all">
+                                پاکسازی
+                            </button>
+                            <button type="button" onclick="claimDailyCombo()" id="combo-claim-btn"
+                                class="flex-1 sm:flex-none px-6 py-3 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-xs shadow-lg hover:opacity-95 transition-all">
+                                بررسی و دریافت جایزه
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- ==================== بخش نظرسنجی و تماس با ما ==================== -->
                 <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <!-- باکس نظرسنجی -->
@@ -1459,6 +1510,7 @@
             renderTransactions();
             renderFaucetHistory();
             renderPollStats();
+            renderDailyCombo();
             updateFaucetTimerUI();
             validateSplitPercentages();
             lucide.createIcons();
@@ -1696,6 +1748,190 @@
             }
         }
 
+        const DAILY_COMBO_CARDS = [
+            { id: 'btc-node', fa: 'نود بیت‌کوین', en: 'BTC Node', icon: 'cpu' },
+            { id: 'usdt-pool', fa: 'استخر تتر', en: 'USDT Pool', icon: 'coins' },
+            { id: 'zk-bridge', fa: 'پل ZK', en: 'ZK Bridge', icon: 'git-fork' },
+            { id: 'airdrop-hq', fa: 'مرکز ایردراپ', en: 'Airdrop HQ', icon: 'gift' },
+            { id: 'whale-bot', fa: 'ربات نهنگ', en: 'Whale Bot', icon: 'bot' },
+            { id: 'cold-vault', fa: 'خزانه سرد', en: 'Cold Vault', icon: 'lock' }
+        ];
+
+        // کلید تاریخ میلادی (YYYY-MM-DD) -> آرایه ۳ کارت درست همان روز
+        const DAILY_COMBO_SCHEDULE = {
+            '2026-12-31': ['btc-node', 'zk-bridge', 'cold-vault']
+        };
+
+        const DAILY_COMBO_REWARD = 0.500;
+        let selectedComboCards = [];
+
+        function getTodayComboKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getTodayWinningCombo() {
+            const key = getTodayComboKey();
+            if (DAILY_COMBO_SCHEDULE[key]) return DAILY_COMBO_SCHEDULE[key];
+            const seed = key.split('-').reduce((acc, n) => acc + parseInt(n, 10), 0);
+            const ids = DAILY_COMBO_CARDS.map(c => c.id);
+            return [
+                ids[seed % ids.length],
+                ids[(seed + 2) % ids.length],
+                ids[(seed + 4) % ids.length]
+            ];
+        }
+
+        function isDailyComboClaimedToday() {
+            const claimedDate = localStorage.getItem('tisfoon_daily_combo_claimed_v1');
+            return claimedDate === getTodayComboKey();
+        }
+
+        function renderDailyCombo() {
+            const grid = document.getElementById('combo-cards-grid');
+            if (!grid) return;
+
+            const isEn = currentLang === 'en';
+            const todayKey = getTodayComboKey();
+            const claimed = isDailyComboClaimedToday();
+
+            document.getElementById('combo-date-badge').textContent = todayKey;
+            document.getElementById('combo-title').textContent = isEn ? 'Tisfoon Daily Combo' : 'کمبوی روزانه تیسفون تسک';
+            document.getElementById('combo-subtitle').textContent = isEn
+                ? 'Pick today’s 3 matching cards to claim direct USDT.'
+                : '۳ کارت درست امروز را انتخاب کنید تا پاداش USDT مستقیم به موجودی شما اضافه شود.';
+            document.getElementById('combo-reward-label').textContent = isEn ? 'Combo Reward:' : 'پاداش کمبو:';
+            document.getElementById('combo-reward-amount').textContent = `+${DAILY_COMBO_REWARD.toFixed(3)} USDT`;
+            document.getElementById('combo-reset-btn').textContent = isEn ? 'Clear' : 'پاکسازی';
+
+            const claimBtn = document.getElementById('combo-claim-btn');
+            const statusText = document.getElementById('combo-status-text');
+
+            if (claimed) {
+                selectedComboCards = [...getTodayWinningCombo()];
+                claimBtn.disabled = true;
+                claimBtn.className = 'flex-1 sm:flex-none px-6 py-3 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-xs cursor-not-allowed';
+                claimBtn.textContent = isEn ? 'Claimed Today' : 'امروز دریافت شد';
+                statusText.textContent = isEn
+                    ? 'You already claimed today’s combo. Come back tomorrow.'
+                    : 'کمبوی امروز قبلاً دریافت شده است؛ فردا دوباره سر بزنید.';
+            } else {
+                claimBtn.disabled = false;
+                claimBtn.className = 'flex-1 sm:flex-none px-6 py-3 rounded-xl crypto-gradient-bg text-crypto-dark font-extrabold text-xs shadow-lg hover:opacity-95 transition-all';
+                claimBtn.textContent = isEn ? 'Verify & Claim' : 'بررسی و دریافت جایزه';
+                statusText.textContent = isEn
+                    ? `Selected: ${selectedComboCards.length} / 3`
+                    : `انتخاب‌شده: ${selectedComboCards.length} از ۳`;
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const slot = document.getElementById(`combo-slot-${i}`);
+                const cardId = selectedComboCards[i];
+                const cardObj = DAILY_COMBO_CARDS.find(c => c.id === cardId);
+                if (cardObj) {
+                    slot.className = 'h-14 rounded-xl bg-crypto-primary/15 border border-crypto-primary text-crypto-primary flex items-center justify-center text-xs font-extrabold px-2 truncate';
+                    slot.textContent = isEn ? cardObj.en : cardObj.fa;
+                } else {
+                    slot.className = 'h-14 rounded-xl bg-crypto-dark border border-dashed border-crypto-border flex items-center justify-center text-xs font-bold text-gray-500';
+                    slot.textContent = `${i + 1}`;
+                }
+            }
+
+            grid.innerHTML = '';
+            DAILY_COMBO_CARDS.forEach(card => {
+                const active = selectedComboCards.includes(card.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = claimed;
+                btn.onclick = () => toggleComboCard(card.id);
+                btn.className = `p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition-all ${
+                    active
+                        ? 'bg-crypto-primary/15 border-crypto-primary text-white'
+                        : 'bg-crypto-dark border-crypto-border text-gray-300 hover:border-crypto-primary/50'
+                } ${claimed ? 'opacity-70 cursor-not-allowed' : ''}`;
+                btn.innerHTML = `
+                    <i data-lucide="${card.icon}" class="w-4 h-4 ${active ? 'text-crypto-primary' : 'text-gray-400'}"></i>
+                    <span class="text-[11px] font-bold leading-tight">${isEn ? card.en : card.fa}</span>
+                `;
+                grid.appendChild(btn);
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleComboCard(cardId) {
+            if (isDailyComboClaimedToday()) return;
+            const idx = selectedComboCards.indexOf(cardId);
+            if (idx !== -1) {
+                selectedComboCards.splice(idx, 1);
+            } else {
+                if (selectedComboCards.length >= 3) {
+                    return showToast(currentLang === 'en' ? 'Select up to 3 cards.' : 'حداکثر ۳ کارت می‌توانید انتخاب کنید.', 'error');
+                }
+                selectedComboCards.push(cardId);
+            }
+            renderDailyCombo();
+        }
+
+        function resetDailyComboSelection() {
+            if (isDailyComboClaimedToday()) return;
+            selectedComboCards = [];
+            renderDailyCombo();
+        }
+
+        function claimDailyCombo() {
+            if (isDailyComboClaimedToday()) return;
+            if (selectedComboCards.length !== 3) {
+                return showToast(currentLang === 'en' ? 'Please select 3 cards first.' : 'ابتدا ۳ کارت را انتخاب کنید.', 'error');
+            }
+
+            const winning = getTodayWinningCombo();
+            const isMatch =
+                selectedComboCards.length === winning.length &&
+                winning.every(id => selectedComboCards.includes(id));
+
+            if (!isMatch) {
+                return showToast(
+                    currentLang === 'en' ? 'Incorrect combo for today. Try another set!' : 'ترکیب انتخاب‌شده با کمبوی امروز مطابقت ندارد.',
+                    'error'
+                );
+            }
+
+            const earned = parseFloat((DAILY_COMBO_REWARD * appState.bonusMultiplier).toFixed(3));
+            appState.balance = parseFloat((appState.balance + earned).toFixed(3));
+            appState.completedTasksCount += 1;
+            localStorage.setItem('tisfoon_daily_combo_claimed_v1', getTodayComboKey());
+
+            applyRevenueSplit(0.100, 'Daily Combo');
+
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            appState.transactions.unshift({
+                id: `DC-${Math.floor(1000 + Math.random() * 9000)}`,
+                typeFa: 'کمبوی روزانه',
+                typeEn: 'Daily Combo',
+                detail: getTodayComboKey(),
+                amount: `+${earned.toFixed(3)} USDT`,
+                isPositive: true,
+                date: timeStr,
+                statusFa: 'واریز آنی',
+                statusEn: 'Instant'
+            });
+
+            updateDashboardUI();
+            renderTransactions();
+            renderDailyCombo();
+            showToast(
+                currentLang === 'en'
+                    ? `Daily Combo solved! +${earned.toFixed(3)} USDT added.`
+                    : `کمبوی روزانه تایید شد! ${earned.toFixed(3)} USDT واریز گردید.`,
+                'success'
+            );
+        }
+
         function renderPollStats() {
             const total = appState.poll.faucet + appState.poll.shortlinks + appState.poll.tasks;
             const badge = document.getElementById('poll-total-badge');
@@ -1774,6 +2010,7 @@
             validateSplitPercentages();
             updateCampaignCostPreview();
             renderPollStats();
+            renderDailyCombo();
             updateFee();
             setInterval(rotateLiveFeed, 4500);
 
@@ -2294,3 +2531,5 @@
     </script>
 </body>
 </html>
+
+در حال نمایش index.html.
